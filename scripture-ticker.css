@@ -1,0 +1,114 @@
+.hero-scripture-ticker {
+  position: absolute;
+  right: 0;
+  bottom: 62px;
+  left: 0;
+  z-index: 3;
+  width: 100%;
+  overflow: hidden;
+  padding: 10px 0;
+  border-top: 1px solid rgba(249, 215, 122, 0.18);
+  border-bottom: 1px solid rgba(249, 215, 122, 0.18);
+  background: rgba(3, 10, 23, 0.48);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.hero-scripture-ticker-flow {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  width: min(100%, 900px);
+  margin: 30px auto 0;
+  border-radius: 6px;
+}
+
+.scripture-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: scripture-ticker-scroll 100s linear infinite;
+  will-change: transform;
+}
+
+.scripture-ticker-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  padding-right: 14px;
+}
+
+.scripture-ticker-group code {
+  display: inline-block;
+  padding: 6px 11px;
+  border: 1px solid rgba(249, 215, 122, 0.26);
+  border-radius: 999px;
+  background: rgba(8, 24, 43, 0.82);
+  color: #ffe9a8;
+  font: 600 0.75rem/1.2 "Inter", Arial, sans-serif;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.scripture-ticker-label,
+.scripture-ticker-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@keyframes scripture-ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-scripture-ticker {
+    bottom: 52px;
+  }
+
+  .hero-scripture-ticker-flow {
+    bottom: auto;
+  }
+
+  .scripture-ticker-group {
+    gap: 9px;
+    padding-right: 9px;
+  }
+
+  .scripture-ticker-group code {
+    padding: 6px 9px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scripture-ticker-track {
+    animation: none;
+    width: 100%;
+  }
+
+  .scripture-ticker-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .scripture-ticker-group:not([aria-hidden="true"]) {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .hero-scripture-ticker {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    margin: 24px auto 0;
+  }
+}

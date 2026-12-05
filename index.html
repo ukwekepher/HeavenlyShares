@@ -1,0 +1,977 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#050817">
+  <meta name="description" content="Heavenly Shares — a spiritual journey exploring hope, purpose, faith and abundance.">
+
+  <title>Heavenly Shares | A Journey Beyond the Ordinary</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --space: #050817;
+      --navy: #08142c;
+      --gold: #f9d77a;
+      --gold-bright: #fff0b0;
+      --violet: #a98bff;
+      --cyan: #81e7ff;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 28px 16px 36px;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 50% 25%, #20245a 0%, transparent 40%),
+        radial-gradient(ellipse at 10% 65%, #32145b 0%, transparent 35%),
+        radial-gradient(ellipse at 90% 80%, #0c3755 0%, transparent 35%),
+        var(--space);
+      font-family: "Montserrat", sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+        radial-gradient(2px 2px at 70% 30%, white 99%, transparent),
+        radial-gradient(1px 1px at 40% 80%, white 99%, transparent),
+        radial-gradient(2px 2px at 90% 60%, white 99%, transparent);
+      background-size: 180px 180px, 250px 250px, 210px 210px, 300px 300px;
+    }
+
+    #galaxy-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .poster-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1080px;
+      margin: auto;
+      padding: clamp(16px, 4vw, 38px);
+      overflow: hidden;
+      border: 1px solid rgba(249, 215, 122, 0.38);
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg,
+          rgba(12, 19, 48, 0.82),
+          rgba(4, 7, 22, 0.72));
+      box-shadow:
+        0 0 50px rgba(111, 76, 255, 0.14),
+        inset 0 0 45px rgba(100, 143, 255, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .top-strip {
+      position: relative;
+      z-index: 3;
+      max-width: 850px;
+      margin: 0 auto 24px;
+      text-align: center;
+      font-size: clamp(0.8rem, 2.2vw, 1.15rem);
+      font-weight: 800;
+      line-height: 1.8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      text-shadow: 0 0 18px rgba(249, 215, 122, 0.35);
+    }
+
+    .top-strip small {
+      display: block;
+      color: #d8e6ff;
+      font-size: 0.7em;
+      font-weight: 500;
+      letter-spacing: 3px;
+    }
+
+    .hero-section {
+      position: relative;
+      min-height: 390px;
+      padding: 50px 12px 35px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .moon-aura {
+      position: absolute;
+      z-index: -2;
+      top: 50%;
+      left: 50%;
+      width: min(390px, 82vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background:
+        radial-gradient(circle at 35% 30%,
+          #fffde9 0%,
+          #e5dfff 9%,
+          #9ca7ff 24%,
+          #5b4fbb 43%,
+          #201a57 62%,
+          transparent 72%);
+      box-shadow:
+        0 0 45px rgba(173, 173, 255, 0.45),
+        0 0 110px rgba(135, 87, 255, 0.28),
+        0 0 180px rgba(81, 207, 255, 0.12);
+      animation: moonPulse 7s ease-in-out infinite alternate;
+    }
+
+    .moon-aura::before,
+    .moon-aura::after {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      border: 1px solid rgba(249, 215, 122, 0.42);
+      border-radius: 50%;
+      transform: rotate(-25deg) scaleY(0.3);
+    }
+
+    .moon-aura::after {
+      inset: -23%;
+      border-color: rgba(129, 231, 255, 0.35);
+      transform: rotate(30deg) scaleY(0.25);
+    }
+
+    @keyframes moonPulse {
+      from {
+        filter: brightness(0.88);
+        box-shadow: 0 0 45px rgba(173, 173, 255, 0.35),
+                    0 0 90px rgba(135, 87, 255, 0.2);
+      }
+      to {
+        filter: brightness(1.12);
+        box-shadow: 0 0 65px rgba(173, 173, 255, 0.55),
+                    0 0 140px rgba(135, 87, 255, 0.36);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .eyebrow {
+      margin-bottom: 15px;
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .title-script {
+      display: block;
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(4.4rem, 13vw, 8.2rem);
+      line-height: 0.9;
+      color: var(--gold-bright);
+      text-shadow:
+        0 0 10px rgba(255, 240, 176, 0.7),
+        0 0 32px rgba(249, 215, 122, 0.45);
+      animation: titleGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      to {
+        text-shadow:
+          0 0 18px rgba(255, 240, 176, 0.9),
+          0 0 48px rgba(249, 215, 122, 0.7);
+      }
+    }
+
+    h1.title-main {
+      margin-top: 8px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3.5rem, 12vw, 7.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow:
+        0 2px 0 #777d9a,
+        0 5px 0 #282e49,
+        0 12px 28px rgba(0, 0, 0, 0.75),
+        0 0 32px rgba(129, 231, 255, 0.28);
+    }
+
+    .subtitle-sale {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 9px 20px;
+      border-top: 1px solid rgba(249, 215, 122, 0.7);
+      border-bottom: 1px solid rgba(249, 215, 122, 0.7);
+      color: var(--gold-bright);
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      font-weight: 800;
+      letter-spacing: 5px;
+    }
+
+    .hero-description {
+      max-width: 600px;
+      margin: 20px auto 0;
+      color: #dce6ff;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      line-height: 1.9;
+    }
+
+    /* Primary gateway to index001.html */
+    .realm-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 58px;
+      margin-top: 28px;
+      padding: 15px 26px;
+      border: 1px solid #fff1bb;
+      border-radius: 999px;
+      color: #11142c;
+      background: linear-gradient(135deg, #fff6cf, #e8b84d, #fff0b0);
+      box-shadow:
+        0 0 18px rgba(249, 215, 122, 0.45),
+        0 0 45px rgba(249, 215, 122, 0.16),
+        inset 0 1px 0 white;
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    .realm-link:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow:
+        0 0 28px rgba(249, 215, 122, 0.75),
+        0 0 65px rgba(249, 215, 122, 0.25);
+    }
+
+    .realm-link:focus-visible,
+    .subscribe-btn:focus-visible,
+    .modal-close-btn:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 5px;
+    }
+
+    .realm-link .arrow {
+      font-size: 1.25rem;
+    }
+
+    .subscribe-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 12px auto 32px;
+    }
+
+    .subscribe-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 13px 24px;
+      border: 1px solid rgba(129, 231, 255, 0.6);
+      border-radius: 999px;
+      background: rgba(43, 238, 4, 0.75);
+      color: #e4faff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 0 22px rgba(129, 231, 255, 0.12);
+      transition: 0.25s ease;
+    }
+
+    .subscribe-btn:hover {
+      background: #152e55;
+      box-shadow: 0 0 28px rgba(129, 231, 255, 0.32);
+      transform: translateY(-3px);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -5px; }
+    }
+
+    .starburst-badge {
+      max-width: 800px;
+      margin: 0 auto 28px;
+      padding: 24px clamp(16px, 4vw, 36px);
+      border: 1px solid rgba(249, 215, 122, 0.38);
+      border-radius: 18px;
+      background:
+        linear-gradient(130deg,
+          rgba(31, 25, 73, 0.76),
+          rgba(6, 17, 40, 0.84));
+      text-align: center;
+      cursor: pointer;
+      box-shadow:
+        0 0 28px rgba(100, 76, 255, 0.1),
+        inset 0 0 30px rgba(129, 231, 255, 0.035);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .starburst-badge:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .starburst-badge h3 {
+      color: #e4e9ff;
+      font-size: clamp(0.86rem, 2vw, 1.1rem);
+      font-weight: 500;
+      line-height: 1.9;
+    }
+
+    .starburst-badge strong {
+      display: block;
+      margin: 5px 0;
+      color: var(--gold-bright);
+      font-weight: 900;
+    }
+
+    .footer-section {
+      position: relative;
+      z-index: 2;
+    }
+
+    .thumbnail-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 25px;
+    }
+
+    .thumb-box {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 0.83;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid rgba(249, 215, 122, 0.55);
+      border-radius: 14px;
+      background: rgba(9, 15, 37, 0.85);
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .thumb-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(249, 215, 122, 0.22);
+    }
+
+    .thumb-box img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-box:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .author-section {
+      display: flex;
+      justify-content: center;
+      padding: 10px 0 4px;
+    }
+
+    .author-badge {
+      padding: 10px 20px;
+      border: 1px solid rgba(249, 215, 122, 0.65);
+      border-radius: 999px;
+      color: var(--gold-bright);
+      background: rgba(5, 8, 24, 0.8);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: rgba(2, 4, 18, 0.84);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 30px 24px;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      background: linear-gradient(145deg, #171b43, #060a1c);
+      text-align: center;
+      box-shadow: 0 0 55px rgba(154, 123, 255, 0.3);
+      transform: translateY(12px) scale(0.96);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-backdrop.active .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-card h3 {
+      margin-bottom: 14px;
+      color: var(--gold-bright);
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+    }
+
+    .modal-card p {
+      margin-bottom: 22px;
+      color: #e1e8ff;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .modal-close-btn {
+      min-height: 44px;
+      padding: 11px 25px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fff0b0, #dca83c);
+      color: #15152d;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 8px 24px;
+      }
+
+      .poster-container {
+        padding: 20px 13px;
+        border-radius: 20px;
+      }
+
+      .top-strip {
+        letter-spacing: 1.2px;
+        line-height: 1.8;
+      }
+
+      .hero-section {
+        min-height: 360px;
+        padding: 35px 4px;
+      }
+
+      .moon-aura {
+        width: min(310px, 86vw);
+      }
+
+      .eyebrow {
+        letter-spacing: 2px;
+        font-size: 0.65rem;
+      }
+
+      .title-script {
+        font-size: clamp(4rem, 18vw, 6rem);
+      }
+
+      h1.title-main {
+        font-size: clamp(3rem, 14vw, 5rem);
+        letter-spacing: 0;
+      }
+
+      .subtitle-sale {
+        letter-spacing: 3px;
+      }
+
+      .realm-link {
+        width: 100%;
+        max-width: 330px;
+        padding: 14px 15px;
+        font-size: 0.76rem;
+      }
+
+      .subscribe-actions {
+        margin-bottom: 25px;
+      }
+
+      .thumbnail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .thumb-box {
+        aspect-ratio: 1;
+      }
+
+      .author-badge {
+        letter-spacing: 1px;
+        font-size: 0.68rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="floating-widgets.css">
+  <link rel="stylesheet" href="scripture-ticker.css">
+  <script src="floating-widgets.js" defer></script>
+</head>
+
+<body>
+
+  <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+
+  <main class="poster-container">
+
+    <header class="top-strip">
+      Revealing the Secret of Abundance
+      <small>Amidst Hardship and Economic Crisis</small>
+    </header>
+
+    <section class="hero-section" aria-labelledby="main-title">
+      <div class="moon-aura" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        
+        <span class="title-script">Heavenly</span>
+
+        <h1 class="title-main" id="main-title">Shares</h1>
+
+        <div class="subtitle-sale">NOW ON SALE</div>
+
+        <p class="hero-description">
+          Embark on the Journey of Spiritual Reflection,wealth,Divine Protection,Purpose,
+          Power and the Pursuit of a Fulfilled Life.
+        </p>
+
+        <!-- PRIMARY LINK: opens index001.html -->
+        <a class="realm-link" href="index001.html">
+          <span>✧ Enter the Heavenly Rest
+             <p> Hebrew 4 vs 8-11 NKJV </p>  <p>  <p> Psalm 91 :1-16(KJV)</p> </span>
+          <span class="arrow" aria-hidden="true">⟶</span>
+        </a>
+      </div>
+
+      <div class="hero-scripture-ticker hero-scripture-ticker-flow" role="region" aria-label="Slowly scrolling scripture references">
+        <p class="scripture-ticker-accessible">
+          Scripture references: Matthew 4:16, John 3:16, 1st Corinthians 2:9, Isaiah 54:15-17,
+          Proverbs 4:18, Psalm 102:13, Psalm 23:1-6, Galatians 2:20, 2nd Timothy 1:7,
+          Romans 8:15-16, Romans 8:1, and Isaiah 60:2.
+        </p>
+        <div class="scripture-ticker-track" aria-hidden="true">
+          <div class="scripture-ticker-group">
+            <code>Matthew 4:16</code><code>John 3:16</code><code>1st Corinthians 2:9</code>
+            <code>Isaiah 54:15-17</code><code>Proverbs 4:18</code><code>Psalm 102:13</code>
+            <code>Psalm 23:1-6</code><code>Galatians 2:20</code><code>2nd Timothy 1:7</code>
+            <code>Romans 8:15-16</code><code>Romans 8:1</code><code>Isaiah 60:2</code>
+          </div>
+          <div class="scripture-ticker-group" aria-hidden="true">
+            <code>Matthew 4:16</code><code>John 3:16</code><code>1st Corinthians 2:9</code>
+            <code>Isaiah 54:15-17</code><code>Proverbs 4:18</code><code>Psalm 102:13</code>
+            <code>Psalm 23:1-6</code><code>Galatians 2:20</code><code>2nd Timothy 1:7</code>
+            <code>Romans 8:15-16</code><code>Romans 8:1</code><code>Isaiah 60:2</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECONDARY ACTION -->
+    <nav class="subscribe-actions" aria-label="Main actions">
+      <a class="subscribe-btn" href="subscription.html">
+        Recharge
+      </a>
+    </nav>
+
+    <section class="footer-section" aria-label="Heavenly Shares highlights">
+
+      <div
+        class="starburst-badge"
+        role="button"
+        tabindex="0"
+        onclick="showLightbox(
+          'Free Life-Line Package',
+          'Includes Leadership Nuggets, You & Your Destiny, and the Road Map to Heaven.'
+        )"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showLightbox('Free Life-Line Package','Includes Leadership Nuggets, You & Your Destiny, and the Road Map to Heaven.')}"
+      >
+        <h3>
+          For every generation there is a frequency band.
+          <strong>Heavenly Shares is The Frequency Band of This Generation!</strong>
+          Discover it! Break into it! and Speak the Language!
+        </h3>
+      </div>
+
+      <div class="thumbnail-grid" id="thumbnailGrid">
+
+        <button
+          type="button"
+          class="thumb-box"
+          aria-label="Explore Financial Abundance Reserve"
+          onclick="showLightbox(
+            'Financial Abundance Reserve',
+            'Explore reflections on financial wisdom, preparation and abundance.'
+          )"
+        >
+          <img src="datas/money.jpg" alt="Money representing financial abundance" loading="lazy">
+        </button>
+
+        <button
+          type="button"
+          class="thumb-box"
+          aria-label="Explore Euro Currency Portfolio"
+          onclick="showLightbox(
+            'Euro Currency Portfolio',
+            'Explore global finance, responsible planning and wealth-growth insights.'
+          )"
+        >
+          <img src="datas/euro.jpg" alt="Euro banknotes" loading="lazy">
+        </button>
+
+        <button
+          type="button"
+          class="thumb-box"
+          aria-label="Explore Everlasting Stream Fountain"
+          onclick="showLightbox(
+            'Everlasting Stream Fountain',
+            'A symbol of renewal, hope and continuous spiritual growth.'
+          )"
+        >
+          <img src="datas/fame.jpg" alt="Flowing fountain surrounded by greenery" loading="lazy">
+        </button>
+
+        <button
+          type="button"
+          class="thumb-box"
+          aria-label="Explore Golden Nuggets Collection"
+          onclick="showLightbox(
+            'Golden Nuggets Collection',
+            'Discover meaningful lessons, practical wisdom and personal growth principles.'
+          )"
+        >
+          <img src="datas/coins.jpg" alt="Golden coins representing prosperity" loading="lazy">
+        </button>
+
+      </div>
+
+      <div class="author-section">
+        <div class="author-badge">ADINA CHISOM JOSEPH</div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- INFORMATION MODAL -->
+  <div
+    class="modal-backdrop"
+    id="customModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-describedby="modalBody"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <h3 id="modalTitle">Heavenly Shares</h3>
+
+      <p id="modalBody">
+        Discover the message of Heavenly Shares.
+      </p>
+
+      <button
+        type="button"
+        class="modal-close-btn"
+        onclick="closeModal()"
+      >
+        Continue
+      </button>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    id="hsMiniButton"
+    class="hs-mini-button hs-visible hs-mini-button-buzz"
+    aria-expanded="false"
+    aria-controls="hsRechargeCard"
+  >
+    GET HEAVENLY SHARES RECHARGE CARD
+  </button>
+
+  <div class="hs-recharge-card" id="hsRechargeCard" role="region" aria-label="Heavenly Shares Recharge Card information" hidden>
+    <button class="hs-close-btn" id="hsCloseCard" type="button" aria-label="Close recharge card">&times;</button>
+    <div class="hs-card-icon" aria-hidden="true">GET</div>
+    <p class="hs-card-label">HEAVENLY SHARES</p>
+    <h2>Recharge Card</h2>
+    <p class="hs-card-message">
+      To obtain this Heavenly Shares Recharge Card, contact an authorized
+      Heavenly Shares Representative for information about the recharge card,
+      current price, and further enquiries.
+    </p>
+    <div class="hs-card-divider"></div>
+    <p class="hs-contact-heading">Contact an Authorized Representative</p>
+    <a class="hs-contact-link" href="tel:+2348168496944"><span aria-hidden="true">GET</span> Call +234 816 849 6944</a>
+    <a class="hs-contact-link" href="tel:+2348073140488"><span aria-hidden="true">GET</span> Call +234 807 314 0488</a>
+     <a
+  class="hs-email-btn"
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=adinacjoseph@gmail.
+  com&su=Heavenly%20Shares%20Recharge%20Card%20Enquiry&body
+  =Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Heavenly
+  %20Shares%20Recharge%20Card%2C%20its%20current%20price%2C%20and%20how%20to%20obtain%20it."
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  ✉ adinacjoseph@gmail.com
+</a>
+    <p class="hs-card-footer">Get informed. Contact an authorized representative.</p>
+  </div>
+
+  <a
+    href="https://wa.me/2348147376573?text=Hello%2C%20I%20need%20the%20Heavenly%20Shares%20password%20so%20I%20can%20subscribe."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="hs-whatsapp-float"
+    title="Chat with Heavenly Shares on WhatsApp"
+    aria-label="Chat with Heavenly Shares on WhatsApp"
+  >
+    <svg class="hs-whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M16 3.5a12 12 0 0 0-10.2 18.3L4.2 28l6.4-1.7A12 12 0 1 0 16 3.5Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <path d="M11.4 9.7c-.4-.5-.8-.5-1.2-.5h-.9c-.4 0-.9.2-1.2.6-.4.4-1.5 1.5-1.5 3.6s1.5 4.2 1.7 4.5c.2.3 3 4.8 7.4 6.5 3.7 1.4 4.4 1.1 5.2 1 .8-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.9-.5-.5-.2-2.4-1.2-2.8-1.3-.4-.1-.7-.2-1 .3-.3.5-1.1 1.3-1.3 1.5-.2.3-.5.3-1 .1-.5-.2-1.9-.7-3.5-2.1-1.3-1.1-2.1-2.6-2.4-3.1-.3-.5 0-.7.2-.9.2-.2.5-.6.7-.8.2-.3.1-.6 0-.8-.1-.2-1-2.4-1.4-3.3Z" fill="currentColor"/>
+    </svg>
+  </a>
+
+  <script>
+    /* ==========================================
+       COSMIC STARFIELD
+    ========================================== */
+    (() => {
+      const canvas = document.getElementById("galaxy-canvas");
+      const ctx = canvas.getContext("2d");
+
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let nebulaDust = [];
+      let animationId = null;
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const starCount = Math.min(
+          180,
+          Math.floor((width * height) / 5500)
+        );
+
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() * 1.6 + 0.3,
+          alpha: Math.random(),
+          speed: Math.random() * 0.008 + 0.002
+        }));
+
+        nebulaDust = Array.from({ length: 5 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 180 + 100,
+          color: [
+            "rgba(138, 43, 226, 0.10)",
+            "rgba(30, 144, 255, 0.08)",
+            "rgba(255, 215, 122, 0.05)"
+          ][Math.floor(Math.random() * 3)]
+        }));
+
+        drawCosmos(!reduceMotion.matches);
+      }
+
+      function drawCosmos(animate = true) {
+        ctx.clearRect(0, 0, width, height);
+
+        nebulaDust.forEach((nebula) => {
+          const gradient = ctx.createRadialGradient(
+            nebula.x,
+            nebula.y,
+            0,
+            nebula.x,
+            nebula.y,
+            nebula.radius
+          );
+
+          gradient.addColorStop(0, nebula.color);
+          gradient.addColorStop(1, "transparent");
+
+          ctx.fillStyle = gradient;
+          ctx.beginPath();
+          ctx.arc(
+            nebula.x,
+            nebula.y,
+            nebula.radius,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        });
+
+        stars.forEach((star) => {
+          if (animate) {
+            star.alpha += star.speed;
+
+            if (star.alpha >= 1 || star.alpha <= 0.15) {
+              star.speed *= -1;
+            }
+          }
+
+          ctx.fillStyle =
+            `rgba(255,255,255,${Math.max(0.15, star.alpha)})`;
+
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (animate) {
+          animationId = requestAnimationFrame(() => {
+            drawCosmos(true);
+          });
+        }
+      }
+
+      function handleMotionPreference() {
+        if (animationId !== null) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+
+        drawCosmos(!reduceMotion.matches);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+
+      if (reduceMotion.addEventListener) {
+        reduceMotion.addEventListener("change", handleMotionPreference);
+      }
+
+      resizeCanvas();
+    })();
+
+    /* ==========================================
+       INFORMATION MODAL
+    ========================================== */
+    const modal = document.getElementById("customModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalClose = modal.querySelector(".modal-close-btn");
+
+    let previousFocus = null;
+
+    function showLightbox(title, description) {
+      previousFocus = document.activeElement;
+
+      modalTitle.textContent = title;
+      modalBody.textContent = description;
+
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+
+      if (previousFocus && typeof previousFocus.focus === "function") {
+        previousFocus.focus();
+      }
+    }
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("active")) {
+        closeModal();
+      }
+    });
+  </script>
+
+  
+</body>
+</html>
