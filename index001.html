@@ -17,6 +17,622 @@
   <link rel="stylesheet" href="floating-widgets.css">
   <link rel="stylesheet" href="scripture-ticker.css">
   <script src="script.js" defer></script>
+
+<style id="hs-visual-upgrade">
+:root{--hs-gold:#e8c46a;--hs-glow:rgba(232,196,106,.18)}
+html{scroll-behavior:smooth}body{overflow-x:hidden}
+.site-header{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 30px rgba(0,0,0,.16)}
+.hero{isolation:isolate}.hero-grid,.business-grid,.share-grid{align-items:center}
+.step-card,.testimony-card,.faq-item,.testimony-form{border-radius:20px;transition:transform .28s ease,box-shadow .28s ease}
+.step-card:hover,.testimony-card:hover,.faq-item:hover,.testimony-form:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(0,0,0,.24),0 0 22px var(--hs-glow)}
+.steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.step-card-featured{grid-column:1/-1}
+.step-card,.testimony-card{position:relative;overflow:hidden}
+.step-card::before,.testimony-card::before{
+ content:"";position:absolute;top:0;left:0;width:100%;height:3px;
+ background:linear-gradient(90deg,transparent,var(--hs-gold),transparent);opacity:.72
+}
+.testimony-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.testimony-card{height:100%;border-color:rgba(232,196,106,.18)}
+.testimony-card .quote-mark{height:34px;font-size:58px}
+.testimony-category{text-transform:uppercase;line-height:1.5}
+.testimony-disclaimer{border-top:1px solid rgba(232,196,106,.1)}
+.faq-item{overflow:hidden}.faq-item[open]{box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.testimony-form{border-color:rgba(232,196,106,.22)!important}
+.hs-recharge-card{
+ left:auto!important;right:max(14px,env(safe-area-inset-right))!important;
+ bottom:max(18px,env(safe-area-inset-bottom))!important;
+ border:1px solid rgba(232,196,106,.32)!important;
+ background:linear-gradient(145deg,rgba(14,31,52,.98),rgba(7,20,38,.98))!important;
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+}
+.hs-recharge-card .hs-card-icon{border:1px solid rgba(232,196,106,.26);border-radius:999px}
+.hs-recharge-card .hs-close-btn{right:8px!important;top:6px!important}
+.button,.nav-cta,.read-more,.hs-contact-link,.hs-email-btn{transition:transform .22s ease,filter .22s ease}
+.button:hover,.nav-cta:hover,.read-more:hover,.hs-contact-link:hover,.hs-email-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hero-art .orbit{animation:hsOrbit 24s linear infinite}.hero-art .orbit-inner{animation-direction:reverse}
+.light-core{animation:hsPulse 3.8s ease-in-out infinite}.floating-symbol{animation:hsFloat 5s ease-in-out infinite}
+.symbol-two{animation-delay:-1.7s}.symbol-three{animation-delay:-3.1s}
+@keyframes hsOrbit{to{transform:rotate(360deg)}}
+@keyframes hsPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 12px rgba(232,196,106,.24))}50%{transform:scale(1.055);filter:drop-shadow(0 0 24px rgba(232,196,106,.48))}}
+@keyframes hsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@media(max-width:760px){
+ .container{width:min(100% - 32px,620px)}.hero{padding-top:88px}
+ .hero-grid,.business-grid,.share-grid{grid-template-columns:minmax(0,1fr)!important;gap:30px}
+ .hero-copy{text-align:center}.hero-copy .eyebrow{justify-content:center}
+ .hero-actions{justify-content:center}.hero-art{width:min(100%,340px);margin-inline:auto}
+ .section{padding-block:64px}.steps-grid,.testimony-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px}
+ .step-card,.testimony-card{padding:22px}.testimonies-cta{flex-direction:column;align-items:stretch;text-align:center}
+ .testimonies-cta .button{width:100%;justify-content:center}.testimony-form{padding:20px}
+ .footer-main{gap:22px}.footer-bottom{gap:10px;text-align:center}
+}
+@media(max-width:420px){
+ .container{width:calc(100% - 26px)}.hero{padding-top:78px}
+ .hero h1{font-size:clamp(2rem,10vw,2.65rem);line-height:1.12}
+ .hero-actions{flex-direction:column;align-items:stretch}.hero-actions .button{width:100%;justify-content:center}
+ .section{padding-block:52px}.step-card,.testimony-card{border-radius:16px;padding:18px}
+}
+/* Recharge button remains bottom-left, opposite WhatsApp bottom-right */
+.hs-mini-button{
+ position:fixed!important;right:max(14px,env(safe-area-inset-right))!important;left:auto!important;
+ bottom:max(18px,env(safe-area-inset-bottom))!important;top:auto!important;z-index:10001!important;
+ box-sizing:border-box!important;width:154px!important;max-width:calc(50vw - 26px)!important;
+ min-height:34px!important;padding:7px 10px!important;border-radius:12px!important;
+ font-size:9px!important;line-height:1.25!important;letter-spacing:.3px!important;
+ white-space:normal!important;text-align:center!important;transform-origin:center bottom!important;
+ animation:hsBounceBuzz 1.65s ease-in-out infinite!important;will-change:transform;
+ box-shadow:0 8px 24px rgba(0,0,0,.32),0 0 16px rgba(232,196,106,.2)!important
+}
+.hs-recharge-card{box-sizing:border-box!important;width:min(350px,calc(100vw - 28px))!important;
+ max-width:calc(100vw - 28px)!important;max-height:min(76dvh,620px)!important;overflow-y:auto!important;
+ padding:clamp(15px,3vw,22px)!important;border-radius:19px!important;-webkit-overflow-scrolling:touch;
+ overscroll-behavior:contain;z-index:10002!important;box-shadow:0 18px 55px rgba(0,0,0,.48),0 0 28px rgba(185,151,255,.16)!important}
+.hs-recharge-card .hs-card-message,.hs-recharge-card .hs-card-footer{font-size:12px!important;line-height:1.55!important}
+.hs-recharge-card .hs-contact-link,.hs-recharge-card .hs-email-btn{box-sizing:border-box!important;width:100%!important;min-height:40px!important;padding:9px 11px!important;font-size:11px!important;overflow-wrap:anywhere}
+.hs-whatsapp-float{z-index:10000!important}
+
+
+.hero {
+  position: relative !important;
+  isolation: isolate !important;
+  min-height: clamp(680px, 88svh, 900px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  padding: clamp(100px, 13vh, 145px) 0 105px !important;
+  background:
+    radial-gradient(ellipse at 50% 47%, rgba(30, 57, 83, .55) 0%, rgba(7, 20, 38, .2) 43%, rgba(7, 20, 38, .96) 82%),
+    linear-gradient(145deg, #0b1c31 0%, #071426 58%, #08182b 100%) !important;
+}
+
+/* Soft atmospheric glow */
+.hero-glow-one {
+  opacity: .55 !important;
+  filter: blur(24px);
+}
+.hero-glow-two {
+  opacity: .32 !important;
+  filter: blur(35px);
+}
+.hero-stars {
+  opacity: .42 !important;
+  pointer-events: none;
+}
+
+/* The original two-column hero becomes a single layered stage */
+.hero-grid {
+  position: relative !important;
+  z-index: 2 !important;
+  display: block !important;
+  width: min(100% - 40px, 1120px) !important;
+  margin-inline: auto !important;
+  min-height: 470px;
+}
+
+/* Orb artwork becomes a large background layer */
+.hero-art {
+  position: absolute !important;
+  z-index: 0 !important;
+  width: clamp(290px, 48vw, 560px) !important;
+  height: clamp(290px, 48vw, 560px) !important;
+  max-width: none !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  margin: 0 !important;
+  transform: translate(-50%, -43%) !important;
+  opacity: .58 !important;
+  pointer-events: none !important;
+  filter: saturate(.86);
+}
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,196,106,.16) 0%, rgba(232,196,106,.07) 27%, transparent 68%);
+  z-index: -1;
+}
+.hero-art .orbit {
+  border-color: rgba(197, 205, 215, .22) !important;
+  box-shadow: 0 0 24px rgba(180, 198, 219, .035);
+}
+.hero-art .orbit-inner {
+  border-color: rgba(232,196,106,.45) !important;
+}
+.hero-art .light-core {
+  box-shadow: 0 0 35px rgba(232,196,106,.38), 0 0 90px rgba(232,196,106,.15);
+}
+.hero-art-caption {
+  opacity: .9;
+  background: rgba(7,20,38,.55) !important;
+  border: 1px solid rgba(232,196,106,.18) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Welcome copy sits clearly above the celestial artwork */
+.hero-copy {
+  position: relative !important;
+  z-index: 3 !important;
+  width: min(100%, 900px) !important;
+  max-width: 900px !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+  padding: clamp(16px, 3vw, 34px) 0 !important;
+}
+.hero-copy .eyebrow {
+  justify-content: center !important;
+  gap: 10px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.8);
+}
+.hero-copy .eyebrow-line {
+  flex: 0 0 28px;
+}
+.hero h1 {
+  max-width: 880px !important;
+  margin: 18px auto 16px !important;
+  font-size: clamp(2.35rem, 5.5vw, 4.65rem) !important;
+  line-height: 1.13 !important;
+  letter-spacing: -.035em !important;
+  text-wrap: balance;
+  text-shadow: 0 4px 28px rgba(0,0,0,.72), 0 1px 3px rgba(0,0,0,.9);
+}
+.hero h1 span {
+  display: block;
+  margin-top: .08em;
+  color: var(--hs-gold, #e8c46a);
+  text-shadow: 0 4px 26px rgba(0,0,0,.8), 0 0 24px rgba(232,196,106,.12);
+}
+.hero-description {
+  max-width: 660px !important;
+  margin: 0 auto 18px !important;
+  color: rgba(239,244,250,.92) !important;
+  font-size: clamp(.95rem, 1.5vw, 1.08rem) !important;
+  line-height: 1.7 !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,.9);
+}
+.hero-actions {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  max-width: 760px;
+  margin: 20px auto 0 !important;
+}
+.hero-actions .button {
+  min-height: 44px;
+  padding: 12px 20px !important;
+}
+.hero-actions .hero-note {
+  flex-basis: 100%;
+  max-width: 690px;
+  margin: 7px auto !important;
+  color: rgba(238,242,248,.82) !important;
+  font-size: .88rem !important;
+  line-height: 1.65 !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,.95);
+}
+.hero-copy > .hero-note {
+  position: relative;
+  z-index: 3;
+  margin: 18px auto 0 !important;
+  color: rgba(238,242,248,.78) !important;
+  font-size: .78rem !important;
+  letter-spacing: .09em;
+  text-shadow: 0 2px 12px #071426;
+}
+
+/* Scripture ticker becomes the lower edge of the same hero */
+.hero-scripture-ticker {
+  position: absolute !important;
+  z-index: 4 !important;
+  left: 0;
+  right: 0;
+  bottom: 0 !important;
+  margin: 0 !important;
+  border-top: 1px solid rgba(232,196,106,.16);
+  border-bottom: 1px solid rgba(232,196,106,.12);
+  background: linear-gradient(90deg, rgba(7,20,38,.9), rgba(15,31,51,.84), rgba(7,20,38,.9)) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.scroll-cue {
+  z-index: 5 !important;
+  bottom: 62px !important;
+  opacity: .72;
+}
+
+/* Tablet */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 760px !important;
+    padding: 92px 0 104px !important;
+  }
+  .hero-grid {
+    width: calc(100% - 30px) !important;
+    min-height: 0;
+  }
+  .hero-art {
+    width: min(88vw, 430px) !important;
+    height: min(88vw, 430px) !important;
+    top: 51% !important;
+    opacity: .48 !important;
+  }
+  .hero-copy {
+    padding: 16px 0 28px !important;
+  }
+  .hero h1 {
+    max-width: 680px !important;
+    font-size: clamp(2.25rem, 7.2vw, 3.6rem) !important;
+    line-height: 1.14 !important;
+  }
+  .hero-description {
+    max-width: 560px !important;
+    font-size: .96rem !important;
+  }
+  .hero-actions {
+    gap: 10px !important;
+  }
+  .hero-actions .hero-note {
+    order: 3;
+  }
+  .scroll-cue {
+    display: none !important;
+  }
+}
+
+/* Phone: tighter, polished composition with enough breathing room */
+@media (max-width: 480px) {
+  .hero {
+    min-height: 720px !important;
+    padding: 84px 0 88px !important;
+  }
+  .hero-grid {
+    width: calc(100% - 28px) !important;
+  }
+  .hero-art {
+    width: min(94vw, 370px) !important;
+    height: min(94vw, 370px) !important;
+    top: 53% !important;
+    opacity: .43 !important;
+  }
+  .hero-art-caption {
+    transform: scale(.86);
+    transform-origin: center;
+  }
+  .hero-copy {
+    padding: 12px 0 18px !important;
+  }
+  .hero-copy .eyebrow {
+    font-size: .67rem !important;
+    letter-spacing: .12em;
+    line-height: 1.6;
+  }
+  .hero h1 {
+    margin: 15px auto 13px !important;
+    font-size: clamp(2.05rem, 9.3vw, 2.75rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.04em !important;
+  }
+  .hero-description {
+    max-width: 360px !important;
+    font-size: .88rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 13px !important;
+  }
+  .hero-actions {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 9px !important;
+    margin-top: 14px !important;
+  }
+  .hero-actions .button {
+    width: auto !important;
+    flex: 1 1 145px;
+    min-height: 42px;
+    padding: 10px 12px !important;
+    font-size: .78rem !important;
+  }
+  .hero-actions .hero-note {
+    font-size: .76rem !important;
+    line-height: 1.55 !important;
+    margin: 5px auto !important;
+  }
+  .hero-copy > .hero-note {
+    margin-top: 12px !important;
+    font-size: .65rem !important;
+  }
+  .hero-scripture-ticker code {
+    font-size: .72rem !important;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .hero {
+    min-height: 700px !important;
+    padding-top: 78px !important;
+  }
+  .hero h1 {
+    font-size: clamp(1.85rem, 9vw, 2.2rem) !important;
+  }
+  .hero-actions .button {
+    flex-basis: 100%;
+  }
+}
+
+
+
+
+
+@keyframes hsBounceBuzz{
+ 0%,100%{transform:translate3d(0,0,0) rotate(0)}
+ 18%{transform:translate3d(-1px,-5px,0) rotate(-1deg)}
+ 25%{transform:translate3d(2px,-8px,0) rotate(1deg)}
+ 32%{transform:translate3d(-2px,-10px,0) rotate(-1.2deg)}
+ 39%{transform:translate3d(2px,-8px,0) rotate(1deg)}
+ 46%{transform:translate3d(-1px,-5px,0) rotate(-.6deg)}
+ 54%{transform:translate3d(0,-2px,0) rotate(0)}65%{transform:translate3d(0,0,0) rotate(0)}
+}
+@media(max-width:600px){
+ .hs-mini-button{right:max(10px,env(safe-area-inset-right))!important;left:auto!important;
+ bottom:max(14px,env(safe-area-inset-bottom))!important;width:126px!important;
+ max-width:calc(50vw - 18px)!important;min-height:31px!important;padding:6px 8px!important;font-size:8px!important}
+ .hs-recharge-card{right:max(12px,env(safe-area-inset-right))!important;left:auto!important;width:min(320px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:72dvh!important;padding:14px!important}
+ .hs-recharge-card .hs-card-message,.hs-recharge-card .hs-card-footer{font-size:11px!important}
+ .hs-recharge-card .hs-contact-link,.hs-recharge-card .hs-email-btn{min-height:38px!important;font-size:10px!important}
+}
+@media(max-width:360px){.hs-mini-button{right:max(8px,env(safe-area-inset-right))!important;left:auto!important;bottom:max(12px,env(safe-area-inset-bottom))!important;width:112px!important;max-width:calc(50vw - 14px)!important;font-size:7px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hs-mini-button{animation:none!important}*,*::before,*::after{transition-duration:.01ms!important}}
+
+
+
+</style>
+
+
+<style id="hs-smart-mobile-refinement">
+/* Compact, crisp mobile layout — visual changes only */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 68px; }
+  body { margin: 0 !important; font-size: 14px; line-height: 1.55; }
+  main { margin: 0 !important; padding: 0 !important; }
+  .business-section { position: relative; overflow: hidden; }
+  .business-grid { position: relative; display: block !important; min-height: 0; }
+  .business-visual {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    opacity: .34;
+  }
+  .business-copy {
+    position: relative !important;
+    z-index: 1 !important;
+    width: min(100%, 800px);
+    margin-inline: auto;
+    text-align: left !important;
+  }
+  .container { width: calc(100% - 30px) !important; max-width: 680px; }
+  .site-header { min-height: 62px; margin: 0 !important; border: 0 !important; }
+  .nav-container { min-height: 62px; padding-block: 8px !important; }
+  .brand-mark { font-size: 23px; }
+  .brand-name { font-size: 13px; line-height: 1.05; }
+  .brand-name small { font-size: 8px; letter-spacing: 1.5px; }
+  .hero { justify-content: flex-start !important; min-height: 0 !important; margin: 0 !important; border-top: 0 !important; padding: 0 !important; }
+  .hero-grid { gap: 16px !important; min-height: 0 !important; margin: 0 auto !important; padding: 0 !important; }
+  .hero-copy { max-width: 620px; margin-inline: auto; padding: 0 !important; }
+  .hero-copy > .eyebrow { margin-top: 0 !important; }
+  .hero-copy > .hero-note { margin-bottom: 0 !important; }
+  .hero-scripture-ticker { position: relative !important; inset: auto !important; margin: 0 !important; flex: 0 0 auto; }
+  .hero h1 { margin: 8px 0 12px !important; }
+  .hero-description { margin: 0 auto 14px !important; max-width: 560px; }
+  .hero-actions { gap: 9px !important; margin: 14px 0 8px !important; }
+  .hero-actions .button { min-height: 42px; padding: 10px 16px !important; }
+  .hero-note { margin: 8px 0 !important; }
+  .hero-art { max-width: 290px !important; margin: 2px auto 0 !important; }
+  .section { padding: 38px 0 !important; }
+  .section-heading { margin: 0 auto 18px !important; gap: 8px !important; }
+  .section-heading h2, .business-copy h2, .share-copy h2 {
+    margin: 4px 0 9px !important;
+    line-height: 1.18 !important;
+  }
+  .section-intro { margin: 6px auto 12px !important; line-height: 1.55; }
+  .steps-grid, .testimony-grid {
+    gap: 11px !important;
+    align-items: stretch;
+  }
+  .step-card, .testimony-card {
+    padding: 15px !important;
+    border-radius: 15px !important;
+    min-width: 0;
+  }
+  .step-card h3, .testimony-card h3 { margin: 5px 0 7px !important; }
+  .step-card p, .testimony-card p { margin: 6px 0 !important; }
+  .step-icon, .form-icon { margin-bottom: 7px !important; }
+  .business-grid, .share-grid { gap: 18px !important; }
+  .business-copy, .share-copy { min-width: 0; }
+  .business-visual, .share-visual { max-width: 100%; }
+  .testimonies-cta {
+    margin-top: 16px !important;
+    padding: 16px !important;
+    gap: 12px !important;
+    border-radius: 15px !important;
+  }
+  .testimony-form { padding: 16px !important; border-radius: 16px !important; }
+  .testimony-form h3 { margin: 4px 0 10px !important; }
+  .testimony-form input, .testimony-form textarea, .testimony-form select {
+    min-height: 42px;
+    padding: 10px 12px !important;
+  }
+  .faq-list { gap: 9px !important; }
+  .faq-item { padding: 12px 14px !important; border-radius: 13px !important; }
+  .faq-item summary { padding: 2px 0 !important; }
+  .footer-main { padding: 25px 0 16px !important; gap: 16px !important; }
+  .footer-bottom { padding: 12px 0 !important; }
+  .button, .nav-cta { min-height: 40px; }
+  .section p { max-width: 100%; }
+}
+
+@media (min-width: 421px) and (max-width: 760px) {
+  .steps-grid, .testimony-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .step-card-featured { grid-column: 1 / -1; }
+}
+
+@media (max-width: 420px) {
+  .container { width: calc(100% - 24px) !important; }
+  .hero { justify-content: flex-start !important; margin: 0 !important; border: 0 !important; padding-top: 0 !important; padding-bottom: 24px !important; }
+  .hero h1 { font-size: clamp(1.9rem, 9vw, 2.35rem) !important; }
+  .hero-art { max-width: 245px !important; }
+  .section { padding: 32px 0 !important; }
+  .section-heading { margin-bottom: 14px !important; }
+  .steps-grid, .testimony-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+  .step-card-featured { grid-column: auto; }
+  .step-card, .testimony-card { padding: 14px !important; }
+  .business-grid, .share-grid { gap: 14px !important; }
+  .hero-actions { gap: 8px !important; }
+  .hero-actions .button { min-height: 40px; }
+  .testimony-form { padding: 14px !important; }
+  .footer-main { gap: 13px !important; }
+}
+
+/* Keep the recharge trigger on the opposite side from WhatsApp (bottom-right). */
+.hs-mini-button {
+  right: max(14px, env(safe-area-inset-right)) !important;
+  left: auto !important;
+}
+@media (max-width: 600px) {
+  .hs-mini-button {
+    right: max(10px, env(safe-area-inset-right)) !important;
+    left: auto !important;
+  }
+}
+@media (max-width: 360px) {
+  .hs-mini-button {
+    right: max(8px, env(safe-area-inset-right)) !important;
+    left: auto !important;
+  }
+}
+</style>
+
+
+<style id="hs-graceful-motion-upgrade">
+/* Graceful entrance motion: visual-only, original wording remains untouched. */
+:root {
+  --hs-motion-duration: 850ms;
+  --hs-motion-ease: cubic-bezier(.16, 1, .3, 1);
+}
+@keyframes hsTextRise {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); filter: blur(3px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes hsCardRise {
+  from { opacity: 0; transform: translate3d(0, 34px, 0) scale(.975); filter: blur(4px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+@keyframes hsSoftSlideLeft {
+  from { opacity: 0; transform: translate3d(-28px, 8px, 0); filter: blur(3px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes hsSoftSlideRight {
+  from { opacity: 0; transform: translate3d(28px, 8px, 0); filter: blur(3px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes hsHeadingGlow {
+  0% { text-shadow: 0 0 0 rgba(232,196,106,0); }
+  100% { text-shadow: 0 0 22px rgba(232,196,106,.12); }
+}
+.js-motion .hs-reveal {
+  opacity: 0;
+  will-change: opacity, transform, filter;
+}
+.js-motion .hs-reveal.is-visible {
+  animation: hsTextRise var(--hs-motion-duration) var(--hs-motion-ease) both;
+}
+.js-motion .hs-reveal.hs-card-reveal.is-visible {
+  animation: hsCardRise 920ms cubic-bezier(.2,.75,.2,1) both;
+}
+.js-motion .hs-reveal.hs-slide-left.is-visible {
+  animation: hsSoftSlideLeft 900ms cubic-bezier(.2,.75,.2,1) both;
+}
+.js-motion .hs-reveal.hs-slide-right.is-visible {
+  animation: hsSoftSlideRight 900ms cubic-bezier(.2,.75,.2,1) both;
+}
+.js-motion .hs-reveal.hs-heading-reveal.is-visible {
+  animation: hsTextRise 950ms cubic-bezier(.16,1,.3,1) both,
+             hsHeadingGlow 1.4s ease-out both;
+}
+.js-motion .hs-stagger > .hs-reveal:nth-child(1) { animation-delay: 0ms; }
+.js-motion .hs-stagger > .hs-reveal:nth-child(2) { animation-delay: 110ms; }
+.js-motion .hs-stagger > .hs-reveal:nth-child(3) { animation-delay: 220ms; }
+.js-motion .hs-stagger > .hs-reveal:nth-child(4) { animation-delay: 330ms; }
+.js-motion .hs-stagger > .hs-reveal:nth-child(5) { animation-delay: 440ms; }
+.js-motion .hs-stagger > .hs-reveal:nth-child(6) { animation-delay: 550ms; }
+
+.hero-copy .hs-reveal { animation-duration: 1.05s !important; }
+.step-card, .testimony-card, .faq-item, .testimony-form, .testimonies-cta {
+  backface-visibility: hidden;
+  transform-origin: center bottom;
+}
+@media (hover:hover) and (pointer:fine) {
+  .step-card, .testimony-card, .faq-item, .testimony-form {
+    transition: transform 420ms cubic-bezier(.2,.75,.2,1),
+                box-shadow 420ms ease, border-color 420ms ease;
+  }
+  .step-card:hover, .testimony-card:hover {
+    transform: translateY(-7px) scale(1.008);
+  }
+}
+@media (max-width: 600px) {
+  .js-motion .hs-reveal.is-visible { animation-duration: 760ms; }
+  .js-motion .hs-reveal.hs-card-reveal.is-visible { animation-duration: 820ms; }
+  .js-motion .hs-stagger > .hs-reveal:nth-child(2) { animation-delay: 90ms; }
+  .js-motion .hs-stagger > .hs-reveal:nth-child(3) { animation-delay: 180ms; }
+  .js-motion .hs-stagger > .hs-reveal:nth-child(4) { animation-delay: 270ms; }
+  .js-motion .hs-stagger > .hs-reveal:nth-child(5) { animation-delay: 360ms; }
+  .js-motion .hs-stagger > .hs-reveal:nth-child(6) { animation-delay: 450ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-motion .hs-reveal,
+  .js-motion .hs-reveal.is-visible,
+  .js-motion .hs-reveal.hs-card-reveal.is-visible,
+  .js-motion .hs-reveal.hs-slide-left.is-visible,
+  .js-motion .hs-reveal.hs-slide-right.is-visible,
+  .js-motion .hs-reveal.hs-heading-reveal.is-visible {
+    opacity: 1 !important;
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -34,7 +650,7 @@
       </button>
 
       <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
-        <a href="index002.html">Home</a>
+        <a href="index.html">Home</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#testimonies">Testimonies</a>
         <a href="#business-effect">Business</a>
@@ -86,40 +702,25 @@
       <div class="hero-scripture-ticker" role="region" aria-label="Slowly scrolling scripture references">
         <p class="scripture-ticker-accessible">
           Scripture references: Matthew 4:16, John 3:16, 1st Corinthians 2:9, Isaiah 54:15-17,
-          Proverbs 4:18, Psalm 102:13, Psalm 23:1-6, Galatians 2:20, 2nd Timothy 1:7,
+          Proverbs 4:18, Psalm 102:13, Galatians 2:20, 2nd Timothy 1:7,
           Romans 8:15-16, Romans 8:1, and Isaiah 60:2.
         </p>
         <div class="scripture-ticker-track" aria-hidden="true">
           <div class="scripture-ticker-group">
             <code>Matthew 4:16</code><code>John 3:16</code><code>1st Corinthians 2:9</code>
             <code>Isaiah 54:15-17</code><code>Proverbs 4:18</code><code>Psalm 102:13</code>
-            <code>Psalm 23:1-6</code><code>Galatians 2:20</code><code>2nd Timothy 1:7</code>
+            <code>Galatians 2:20</code><code>2nd Timothy 1:7</code>
             <code>Romans 8:15-16</code><code>Romans 8:1</code><code>Isaiah 60:2</code>
           </div>
           <div class="scripture-ticker-group" aria-hidden="true">
             <code>Matthew 4:16</code><code>John 3:16</code><code>1st Corinthians 2:9</code>
             <code>Isaiah 54:15-17</code><code>Proverbs 4:18</code><code>Psalm 102:13</code>
-            <code>Psalm 23:1-6</code><code>Galatians 2:20</code><code>2nd Timothy 1:7</code>
+            <code>Galatians 2:20</code><code>2nd Timothy 1:7</code>
             <code>Romans 8:15-16</code><code>Romans 8:1</code><code>Isaiah 60:2</code>
           </div>
         </div>
       </div>
-      <a class="scroll-cue" href="#welcome"><span></span> SCROLL TO EXPLORE</a>
-    </section>
-
-    <!-- INTRODUCTION -->
-    <section class="section welcome-section" id="welcome">
-      <div class="container narrow-container text-center">
-        <p class="eyebrow eyebrow-center"></p>
-        <h2>WELCOME <span class="gold-text">TO HEAVENLY SHARES</span>
-           <p class="eyebrow eybrow-center"> Psalm 23 :1-6 </p></h2>
-        
-        <div class="verse-rule"><span>✦</span></div>
-
-       
-
-          
-      </div>
+      <a class="scroll-cue" href="#how-it-works"><span></span> SCROLL TO EXPLORE</a>
     </section>
 
     <!-- HOW IT WORKS -->
@@ -246,7 +847,7 @@
 
           <article class="testimony-card">
             <div class="quote-mark" aria-hidden="true">“</div>
-            <p class="testimony-category">Breaking of Spells and Witchcraft Curses/p>
+            <p class="testimony-category">Breaking of Spells and Witchcraft Curses</p>
             <h3>Preye</h3>
             <p class="testimony-location">Port Harcourt, Nigeria</p>
             <p class="testimony-text">
@@ -427,16 +1028,6 @@
       </div>
     </section>
 
-    <!-- FINAL CTA -->
-    <section class="final-cta">
-      <div class="container final-cta-content">
-        <span class="final-star" aria-hidden="true">✦</span>
-        <p class="eyebrow eyebrow-center">HEAVENLY SHARES</p>
-        <h2>Reavling the <span>Secret</span> of Abundance</h2>
-        <p><a class="recharge-link" href="subscription.html#account-activation">RECHARGE</a> the Enabler(Heavenly Shares), Live your desired life, and make it happen.</p>
-        <a class="button button-gold" href="#top">Back to Top <span aria-hidden="true">↑</span></a>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -509,10 +1100,7 @@
 
  <a
   class="hs-email-btn"
-  href="https://mail.google.com/mail/?view=cm&fs=1&to=adinacjoseph@gmail.
-  com&su=Heavenly%20Shares%20Recharge%20Card%20Enquiry&body
-  =Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Heavenly
-  %20Shares%20Recharge%20Card%2C%20its%20current%20price%2C%20and%20how%20to%20obtain%20it."
+  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=adinacjoseph@gmail.com&amp;su=Heavenly%20Shares%20Recharge%20Card%20Enquiry&amp;body=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Heavenly%20Shares%20Recharge%20Card%2C%20its%20current%20price%2C%20and%20how%20to%20obtain%20it."
   target="_blank"
   rel="noopener noreferrer"
 >
@@ -539,6 +1127,103 @@
     <path d="M11.4 9.7c-.4-.5-.8-.5-1.2-.5h-.9c-.4 0-.9.2-1.2.6-.4.4-1.5 1.5-1.5 3.6s1.5 4.2 1.7 4.5c.2.3 3 4.8 7.4 6.5 3.7 1.4 4.4 1.1 5.2 1 .8-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.9-.5-.5-.2-2.4-1.2-2.8-1.3-.4-.1-.7-.2-1 .3-.3.5-1.1 1.3-1.3 1.5-.2.3-.5.3-1 .1-.5-.2-1.9-.7-3.5-2.1-1.3-1.1-2.1-2.6-2.4-3.1-.3-.5 0-.7.2-.9.2-.2.5-.6.7-.8.2-.2.3-.5.5-.8.2-.3.1-.6 0-.8-.1-.2-1-2.4-1.4-3.3Z" fill="currentColor"/>
   </svg>
 </a>
+
+
+
+
+<script id="hs-reveal-motion">
+document.addEventListener("DOMContentLoaded",()=>{
+ const items=document.querySelectorAll(".step-card,.testimony-card,.faq-item,.business-copy,.share-copy,.testimony-form");
+ if(!("IntersectionObserver" in window))return;
+ const observer=new IntersectionObserver((entries,obs)=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("hs-in-view");obs.unobserve(entry.target)}});
+ },{threshold:.12});
+ items.forEach(item=>{item.style.opacity="0";item.style.transform="translateY(18px)";item.style.transition="opacity .65s ease,transform .65s ease";observer.observe(item)});
+ const revealStyle=document.createElement("style");
+ revealStyle.textContent=".hs-in-view{opacity:1!important;transform:translateY(0)!important}";
+ document.head.appendChild(revealStyle);
+});
+</script>
+
+
+<script id="hs-graceful-motion-script">
+(() => {
+  const start = () => {
+    const reduceMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    document.documentElement.classList.add('js-motion');
+
+    const reveal = (selector, extraClass = '') => {
+      document.querySelectorAll(selector).forEach((el) => {
+        if (el.closest('.hs-reveal')) return;
+        el.classList.add('hs-reveal');
+        if (extraClass) el.classList.add(extraClass);
+      });
+    };
+
+    /* Hero copy arrives first, line-by-line in a calm sequence. */
+    reveal('.hero-copy > .eyebrow');
+    reveal('.hero-copy > h1', 'hs-heading-reveal');
+    reveal('.hero-copy > .hero-description');
+    reveal('.hero-copy > .hero-actions');
+    reveal('.hero-copy > .hero-note');
+
+    /* Section headings and supporting copy. */
+    document.querySelectorAll('.section-heading, .business-copy, .share-copy').forEach((el) => {
+      el.classList.add('hs-reveal', 'hs-slide-left');
+    });
+    document.querySelectorAll('.section-heading h2, .business-copy h2, .share-copy h2').forEach((el) => {
+      el.classList.add('hs-reveal', 'hs-heading-reveal');
+    });
+
+    /* Cards rise gently, with a short stagger within each grid. */
+    ['.steps-grid', '.testimony-grid', '.faq-list', '.feature-list'].forEach((selector) => {
+      document.querySelectorAll(selector).forEach((group) => {
+        group.classList.add('hs-stagger');
+        Array.from(group.children).forEach((card) => {
+          if (card.matches('article, .faq-item, li')) {
+            card.classList.add('hs-reveal', 'hs-card-reveal');
+          }
+        });
+      });
+    });
+
+    reveal('.testimony-form', 'hs-slide-right');
+    reveal('.testimonies-cta', 'hs-card-reveal');
+    reveal('.notice', 'hs-reveal');
+    reveal('.site-footer .footer-main', 'hs-reveal');
+    reveal('.site-footer .footer-bottom', 'hs-reveal');
+
+    const targets = document.querySelectorAll('.hs-reveal');
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -42px 0px'
+    });
+
+    targets.forEach((el) => observer.observe(el));
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>
 
 </body>
 </html>
