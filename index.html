@@ -1,308 +1,1355 @@
+
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heavenly Shares - Divine Economic Network</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        gold: {
-                            DEFAULT: '#ffd700',
-                            light: '#ffea75',
-                            dark: '#c7a500'
-                        },
-                        space: {
-                            dark: '#02040a',
-                            deep: '#070b19',
-                            card: 'rgba(13, 21, 45, 0.75)'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-                        serif: ['Cinzel', 'serif']
-                    },
-                }
-            }
-        }
-    </script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="floating-widgets.css">
-    <script src="floating-widgets.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-   
-    
-    <style>
-        /* Base Page Styles */
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #02040a;
-            color: #ffffff;
-            overflow-x: hidden;
-        }
+  <meta name="theme-color" content="#050817">
+  <meta name="description" content="Heavenly Shares — a spiritual journey exploring hope, purpose, faith and abundance.">
 
-        /* Cosmic Animated Background Canvas */
-        #spaceCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            pointer-events: none;
-            background: radial-gradient(ellipse at bottom, #0b1026 0%, #02040a 100%);
-        }
+  <title>Heavenly Shares | A Journey Beyond the Ordinary</title>
 
-        /* Floating Glow Orbs */
-        .nebula-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: 0.22;
-            animation: drift 22s infinite alternate ease-in-out;
-            pointer-events: none;
-        }
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 
-        @keyframes drift {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(60px, -45px) scale(1.15); }
-            100% { transform: translate(-40px, 45px) scale(0.9); }
-        }
+  <style>
+    :root {
+      --space: #050817;
+      --navy: #08142c;
+      --gold: #f9d77a;
+      --gold-bright: #fff0b0;
+      --violet: #a98bff;
+      --cyan: #81e7ff;
+      --white: #ffffff;
+    }
 
-        /* Glassmorphism Styling */
-        .glass-card {
-            background: rgba(13, 21, 45, 0.75);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 215, 0, 0.25);
-            box-shadow: 0 10px 32px 0 rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 215, 0, 0.05);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        .glass-card:hover {
-            border-color: rgba(255, 215, 0, 0.6);
-            box-shadow: 0 14px 40px rgba(255, 215, 0, 0.18), inset 0 0 25px rgba(255, 215, 0, 0.08);
-            transform: translateY(-3px);
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .gold-shine {
-            background: linear-gradient(135deg, #fff3a1 0%, #ffd700 50%, #c7a500 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 28px 16px 36px;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 50% 25%, #20245a 0%, transparent 40%),
+        radial-gradient(ellipse at 10% 65%, #32145b 0%, transparent 35%),
+        radial-gradient(ellipse at 90% 80%, #0c3755 0%, transparent 35%),
+        var(--space);
+      font-family: "Montserrat", sans-serif;
+    }
 
-        .disclaimer-diamond {
-            flex: 0 0 auto;
-            color: #f87171;
-            filter: drop-shadow(0 0 5px currentColor);
-            animation: diamond-pulse 1.8s ease-in-out infinite;
-        }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+        radial-gradient(2px 2px at 70% 30%, white 99%, transparent),
+        radial-gradient(1px 1px at 40% 80%, white 99%, transparent),
+        radial-gradient(2px 2px at 90% 60%, white 99%, transparent);
+      background-size: 180px 180px, 250px 250px, 210px 210px, 300px 300px;
+    }
 
-        .recharge-link {
-            color: #f87171;
-            text-decoration: underline;
-            text-decoration-style: dotted;
-            text-underline-offset: 3px;
-        }
+    #galaxy-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
 
-        @keyframes diamond-pulse {
-            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
-            50% { transform: scale(1.18) rotate(45deg); opacity: 1; }
-        }
+    .poster-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1080px;
+      margin: auto;
+      padding: clamp(16px, 4vw, 38px);
+      overflow: hidden;
+      border: 1px solid rgba(249, 215, 122, 0.38);
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg,
+          rgba(12, 19, 48, 0.82),
+          rgba(4, 7, 22, 0.72));
+      box-shadow:
+        0 0 50px rgba(111, 76, 255, 0.14),
+        inset 0 0 45px rgba(100, 143, 255, 0.05);
+      backdrop-filter: blur(10px);
+    }
 
-        @media (prefers-reduced-motion: reduce) {
-            .disclaimer-diamond {
-                animation: none;
-            }
-        }
+    .top-strip {
+      position: relative;
+      z-index: 3;
+      max-width: 850px;
+      margin: 0 auto 24px;
+      text-align: center;
+      font-size: clamp(0.8rem, 2.2vw, 1.15rem);
+      font-weight: 800;
+      line-height: 1.8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      text-shadow: 0 0 18px rgba(249, 215, 122, 0.35);
+    }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #02040a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #c7a500;
-            border-radius: 4px;
-        }
-    </style>
-    <style id="hs-subscription-polish">
-        .hs-mini-button {
-            position: fixed !important;
-            left: auto !important;
-            right: max(14px, env(safe-area-inset-right, 0px)) !important;
-            top: auto !important;
-            bottom: max(18px, env(safe-area-inset-bottom, 0px)) !important;
-            z-index: 10001 !important;
-            box-sizing: border-box !important;
-            width: 154px !important;
-            max-width: calc(50vw - 26px) !important;
-            min-height: 34px !important;
-            padding: 7px 10px !important;
-            border: 1px solid rgba(255, 227, 155, .8) !important;
-            border-radius: 12px !important;
-            background: linear-gradient(135deg, #f1d27e, #d5a93f) !important;
-            color: #101725 !important;
-            font: 800 9px/1.25 'Plus Jakarta Sans', sans-serif !important;
-            letter-spacing: .3px !important;
-            white-space: normal !important;
-            text-align: center !important;
-            transform-origin: center bottom !important;
-            animation: hsWidgetButtonBuzz 2.2s ease-in-out infinite !important;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, .32), 0 0 18px rgba(255, 215, 0, .26) !important;
-            transition: filter .22s ease, box-shadow .22s ease;
-        }
-        .hs-mini-button:hover {
-            filter: brightness(1.08);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, .38), 0 0 24px rgba(255, 215, 0, .38) !important;
-        }
-        .hs-recharge-card {
-            right: max(14px, env(safe-area-inset-right, 0px)) !important;
-            left: auto !important;
-            bottom: max(18px, env(safe-area-inset-bottom, 0px)) !important;
-            z-index: 10002 !important;
-            box-sizing: border-box !important;
-            width: min(350px, calc(100vw - 28px)) !important;
-            max-width: calc(100vw - 28px) !important;
-            max-height: min(76dvh, 620px) !important;
-            overflow-y: auto !important;
-            padding: clamp(15px, 3vw, 22px) !important;
-            border: 1px solid rgba(255, 215, 0, .38) !important;
-            border-radius: 19px !important;
-            background: linear-gradient(145deg, rgba(14, 31, 52, .98), rgba(7, 20, 38, .98)) !important;
-            color: #fff !important;
-            box-shadow: 0 18px 55px rgba(0, 0, 0, .48), 0 0 28px rgba(255, 215, 0, .14) !important;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            -webkit-overflow-scrolling: touch;
-            overscroll-behavior: contain;
-        }
-        .hs-recharge-card[hidden] { display: none !important; }
-        .hs-recharge-card .hs-card-icon {
-            display: inline-grid;
-            place-items: center;
-            width: 44px;
-            height: 44px;
-            margin-bottom: 8px;
-            border: 1px solid rgba(255, 215, 0, .32);
-            border-radius: 50%;
-            background: rgba(255, 215, 0, .1);
-            color: #ffe28a;
-            font-weight: 800;
-        }
-        .hs-recharge-card .hs-card-label { color: #ffe28a; }
-        .hs-recharge-card h2 { color: #fff; }
-        .hs-recharge-card .hs-card-message,
-        .hs-recharge-card .hs-card-footer { font-size: 12px !important; line-height: 1.55 !important; }
-        .hs-recharge-card .hs-card-divider { border-color: rgba(255, 215, 0, .2); }
-        .hs-recharge-card .hs-contact-link,
-        .hs-recharge-card .hs-email-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-sizing: border-box !important;
-            width: 100% !important;
-            min-height: 40px !important;
-            margin-top: 8px;
-            padding: 9px 11px !important;
-            border: 1px solid rgba(255, 215, 0, .28);
-            border-radius: 10px;
-            background: rgba(255, 215, 0, .08);
-            color: #ffe28a;
-            font-size: 11px !important;
-            overflow-wrap: anywhere;
-            transition: transform .22s ease, filter .22s ease, background .22s ease;
-        }
-        .hs-recharge-card .hs-contact-link:hover,
-        .hs-recharge-card .hs-email-btn:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.08);
-            background: rgba(255, 215, 0, .14);
-        }
-        .hs-recharge-card .hs-close-btn {
-            top: 6px !important;
-            right: 8px !important;
-            color: #ffe28a !important;
-        }
-        .hs-whatsapp-float { z-index: 10000 !important; }
-        .hs-recharge-card:not([hidden]) { animation: hsFloat 2.8s ease-in-out infinite; }
+    .top-strip small {
+      display: block;
+      color: #d8e6ff;
+      font-size: 0.7em;
+      font-weight: 500;
+      letter-spacing: 3px;
+    }
 
-        html.hs-motion-enabled .hs-motion-item {
-            opacity: 0;
-            transform: translate3d(0, 22px, 0);
-            filter: blur(2px);
-            transition: opacity 800ms cubic-bezier(.16, 1, .3, 1),
-                        transform 800ms cubic-bezier(.16, 1, .3, 1),
-                        filter 800ms cubic-bezier(.16, 1, .3, 1);
-            transition-delay: var(--hs-motion-delay, 0ms);
-        }
-        html.hs-motion-enabled .hs-motion-item.hs-motion-visible {
-            opacity: 1;
-            transform: none;
-            filter: none;
-        }
-        html.hs-motion-enabled .glass-card.hs-motion-item.hs-motion-visible:hover {
-            transform: translateY(-3px);
-        }
-        @media (max-width: 600px) {
-            .hs-mini-button {
-                right: max(10px, env(safe-area-inset-right, 0px)) !important;
-                width: 126px !important;
-                max-width: calc(50vw - 18px) !important;
-                min-height: 31px !important;
-                padding: 6px 8px !important;
-                font-size: 8px !important;
-                bottom: max(14px, env(safe-area-inset-bottom, 0px)) !important;
-            }
-            .hs-recharge-card {
-                right: max(12px, env(safe-area-inset-right, 0px)) !important;
-                width: min(320px, calc(100vw - 24px)) !important;
-                max-width: calc(100vw - 24px) !important;
-                max-height: 72dvh !important;
-                padding: 14px !important;
-            }
-            .hs-recharge-card .hs-card-message,
-            .hs-recharge-card .hs-card-footer { font-size: 11px !important; }
-            .hs-recharge-card .hs-contact-link,
-            .hs-recharge-card .hs-email-btn { min-height: 38px !important; font-size: 10px !important; }
-        }
-        @media (max-width: 360px) {
-            .hs-mini-button {
-                right: max(8px, env(safe-area-inset-right, 0px)) !important;
-                width: 112px !important;
-                max-width: calc(50vw - 14px) !important;
-                bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
-                font-size: 7px !important;
-            }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .hs-mini-button,
-            .hs-recharge-card:not([hidden]) { animation: none !important; }
-            html.hs-motion-enabled .hs-motion-item {
-                opacity: 1 !important;
-                transform: none !important;
-                filter: none !important;
-                transition: none !important;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="loader.css">
+    .hero-section {
+      position: relative;
+      min-height: 390px;
+      padding: 50px 12px 35px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .moon-aura {
+      position: absolute;
+      z-index: -2;
+      top: 50%;
+      left: 50%;
+      width: min(390px, 82vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background:
+        radial-gradient(circle at 35% 30%,
+          #fffde9 0%,
+          #e5dfff 9%,
+          #9ca7ff 24%,
+          #5b4fbb 43%,
+          #201a57 62%,
+          transparent 72%);
+      box-shadow:
+        0 0 45px rgba(173, 173, 255, 0.45),
+        0 0 110px rgba(135, 87, 255, 0.28),
+        0 0 180px rgba(81, 207, 255, 0.12);
+      animation: moonPulse 7s ease-in-out infinite alternate;
+    }
+
+    .moon-aura::before,
+    .moon-aura::after {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      border: 1px solid rgba(249, 215, 122, 0.42);
+      border-radius: 50%;
+      transform: rotate(-25deg) scaleY(0.3);
+    }
+
+    .moon-aura::after {
+      inset: -23%;
+      border-color: rgba(129, 231, 255, 0.35);
+      transform: rotate(30deg) scaleY(0.25);
+    }
+
+    @keyframes moonPulse {
+      from {
+        filter: brightness(0.88);
+        box-shadow: 0 0 45px rgba(173, 173, 255, 0.35),
+                    0 0 90px rgba(135, 87, 255, 0.2);
+      }
+      to {
+        filter: brightness(1.12);
+        box-shadow: 0 0 65px rgba(173, 173, 255, 0.55),
+                    0 0 140px rgba(135, 87, 255, 0.36);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .eyebrow {
+      margin-bottom: 15px;
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .title-script {
+      display: block;
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(4.4rem, 13vw, 8.2rem);
+      line-height: 0.9;
+      color: var(--gold-bright);
+      text-shadow:
+        0 0 10px rgba(255, 240, 176, 0.7),
+        0 0 32px rgba(249, 215, 122, 0.45);
+      animation: titleGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      to {
+        text-shadow:
+          0 0 18px rgba(255, 240, 176, 0.9),
+          0 0 48px rgba(249, 215, 122, 0.7);
+      }
+    }
+
+    h1.title-main {
+      margin-top: 8px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3.5rem, 12vw, 7.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow:
+        0 2px 0 #777d9a,
+        0 5px 0 #282e49,
+        0 12px 28px rgba(0, 0, 0, 0.75),
+        0 0 32px rgba(129, 231, 255, 0.28);
+    }
+
+    .subtitle-sale {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 9px 20px;
+      border-top: 1px solid rgba(249, 215, 122, 0.7);
+      border-bottom: 1px solid rgba(249, 215, 122, 0.7);
+      color: var(--gold-bright);
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      font-weight: 800;
+      letter-spacing: 5px;
+    }
+
+    .hero-description {
+      max-width: 600px;
+      margin: 20px auto 0;
+      color: #dce6ff;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      line-height: 1.9;
+    }
+
+    /* Primary gateway to index001.html */
+    .realm-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 58px;
+      margin-top: 28px;
+      padding: 15px 26px;
+      border: 1px solid #fff1bb;
+      border-radius: 999px;
+      color: #11142c;
+      background: linear-gradient(135deg, #fff6cf, #e8b84d, #fff0b0);
+      box-shadow:
+        0 0 18px rgba(249, 215, 122, 0.45),
+        0 0 45px rgba(249, 215, 122, 0.16),
+        inset 0 1px 0 white;
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    .realm-link:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow:
+        0 0 28px rgba(249, 215, 122, 0.75),
+        0 0 65px rgba(249, 215, 122, 0.25);
+    }
+
+    .realm-link:focus-visible,
+    .subscribe-btn:focus-visible,
+    .modal-close-btn:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 5px;
+    }
+
+    .realm-link .arrow {
+      font-size: 1.25rem;
+    }
+
+    .subscribe-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 12px auto 32px;
+    }
+
+    .subscribe-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 13px 24px;
+      border: 1px solid rgba(129, 231, 255, 0.6);
+      border-radius: 999px;
+      background: rgba(43, 238, 4, 0.75);
+      color: #e4faff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 0 22px rgba(129, 231, 255, 0.12);
+      transition: 0.25s ease;
+    }
+
+    .subscribe-btn:hover {
+      background: #152e55;
+      box-shadow: 0 0 28px rgba(129, 231, 255, 0.32);
+      transform: translateY(-3px);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -5px; }
+    }
+
+    .starburst-badge {
+      max-width: 800px;
+      margin: 0 auto 28px;
+      padding: 24px clamp(16px, 4vw, 36px);
+      border: 1px solid rgba(249, 215, 122, 0.38);
+      border-radius: 18px;
+      background:
+        linear-gradient(130deg,
+          rgba(31, 25, 73, 0.76),
+          rgba(6, 17, 40, 0.84));
+      text-align: center;
+      cursor: pointer;
+      box-shadow:
+        0 0 28px rgba(100, 76, 255, 0.1),
+        inset 0 0 30px rgba(129, 231, 255, 0.035);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .starburst-badge:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .starburst-badge h3 {
+      color: #e4e9ff;
+      font-size: clamp(0.86rem, 2vw, 1.1rem);
+      font-weight: 500;
+      line-height: 1.9;
+    }
+
+    .starburst-badge strong {
+      display: block;
+      margin: 5px 0;
+      color: var(--gold-bright);
+      font-weight: 900;
+    }
+
+    .footer-section {
+      position: relative;
+      z-index: 2;
+    }
+
+    .thumbnail-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 25px;
+    }
+
+    .thumb-box {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 0.83;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid rgba(249, 215, 122, 0.55);
+      border-radius: 14px;
+      background: rgba(9, 15, 37, 0.85);
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .thumb-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(249, 215, 122, 0.22);
+    }
+
+    .thumb-box img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-box:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .author-section {
+      display: flex;
+      justify-content: center;
+      padding: 10px 0 4px;
+    }
+
+    .author-badge {
+      padding: 10px 20px;
+      border: 1px solid rgba(249, 215, 122, 0.65);
+      border-radius: 999px;
+      color: var(--gold-bright);
+      background: rgba(5, 8, 24, 0.8);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .disclaimer {
+      position: relative;
+      z-index: 3;
+      width: fit-content;
+      max-width: 100%;
+      margin: 28px auto 0;
+      padding: 10px 18px;
+      border: 1px solid rgba(249, 215, 122, 0.24);
+      border-radius: 999px;
+      background: rgba(5, 8, 24, 0.72);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.18),
+        inset 0 0 18px rgba(129, 231, 255, 0.025);
+      backdrop-filter: blur(8px);
+    }
+
+    .disclaimer p {
+      color: rgba(225, 232, 255, 0.72);
+      font-size: clamp(0.68rem, 1.8vw, 0.78rem);
+      line-height: 1.5;
+      letter-spacing: 0.45px;
+      text-align: center;
+    }
+
+    .disclaimer a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .disclaimer a strong {
+      font-weight: 800;
+    }
+
+    .disclaimer a:hover,
+    .disclaimer a:focus-visible {
+      color: #ffffff;
+      text-shadow: 0 0 16px rgba(249, 215, 122, 0.65);
+    }
+
+    .disclaimer a:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: rgba(2, 4, 18, 0.84);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 30px 24px;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      background: linear-gradient(145deg, #171b43, #060a1c);
+      text-align: center;
+      box-shadow: 0 0 55px rgba(154, 123, 255, 0.3);
+      transform: translateY(12px) scale(0.96);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-backdrop.active .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-card h3 {
+      margin-bottom: 14px;
+      color: var(--gold-bright);
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+    }
+
+    .modal-card p {
+      margin-bottom: 22px;
+      color: #e1e8ff;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .modal-close-btn {
+      min-height: 44px;
+      padding: 11px 25px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fff0b0, #dca83c);
+      color: #15152d;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 8px 24px;
+      }
+
+      .poster-container {
+        padding: 20px 13px;
+        border-radius: 20px;
+      }
+
+      .top-strip {
+        letter-spacing: 1.2px;
+        line-height: 1.8;
+      }
+
+      .hero-section {
+        min-height: 360px;
+        padding: 35px 4px;
+      }
+
+      .moon-aura {
+        width: min(310px, 86vw);
+      }
+
+      .eyebrow {
+        letter-spacing: 2px;
+        font-size: 0.65rem;
+      }
+
+      .title-script {
+        font-size: clamp(4rem, 18vw, 6rem);
+      }
+
+      h1.title-main {
+        font-size: clamp(3rem, 14vw, 5rem);
+        letter-spacing: 0;
+      }
+
+      .subtitle-sale {
+        letter-spacing: 3px;
+      }
+
+      .realm-link {
+        width: 100%;
+        max-width: 330px;
+        padding: 14px 15px;
+        font-size: 0.76rem;
+      }
+
+      .subscribe-actions {
+        margin-bottom: 25px;
+      }
+
+      .thumbnail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .thumb-box {
+        aspect-ratio: 1;
+      }
+
+      .author-badge {
+        letter-spacing: 1px;
+        font-size: 0.68rem;
+      }
+
+      .disclaimer {
+        margin-top: 22px;
+        padding: 9px 12px;
+      }
+
+      .disclaimer p {
+        max-width: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+
+/* =========================================================
+   HEAVENLY SHARES — PREMIUM RESPONSIVE POLISH
+   Visual-only enhancement: all existing wording is preserved.
+========================================================= */
+:root {
+  --glass-line: rgba(226, 214, 255, .18);
+  --glass-fill: rgba(12, 18, 48, .58);
+  --soft-gold: rgba(255, 226, 151, .22);
+}
+body {
+  padding: clamp(12px, 2.8vw, 34px) clamp(10px, 2vw, 22px) 42px;
+  background-color: #050817;
+  background-image:
+    radial-gradient(ellipse at 50% 10%, rgba(88, 78, 180, .28), transparent 42%),
+    radial-gradient(ellipse at 4% 58%, rgba(96, 35, 135, .2), transparent 36%),
+    radial-gradient(ellipse at 96% 78%, rgba(18, 102, 135, .16), transparent 34%),
+    linear-gradient(145deg, #070b20, #050817 58%, #080d25);
+}
+.poster-container {
+  max-width: 1120px;
+  padding: clamp(18px, 4.2vw, 48px);
+  border: 1px solid rgba(255, 224, 151, .32);
+  border-radius: clamp(20px, 3vw, 34px);
+  background:
+    linear-gradient(145deg, rgba(18, 24, 58, .78), rgba(5, 9, 29, .82)),
+    var(--glass-fill);
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, .42),
+    0 0 70px rgba(115, 88, 255, .13),
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 0 50px rgba(120, 151, 255, .045);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+.top-strip {
+  max-width: 900px;
+  margin-bottom: clamp(12px, 2.5vw, 28px);
+  letter-spacing: clamp(1px, .24vw, 2.4px);
+  text-wrap: balance;
+}
+.hero-section {
+  min-height: clamp(380px, 48vw, 520px);
+  padding: clamp(36px, 6vw, 68px) 12px clamp(28px, 4vw, 46px);
+}
+.moon-aura {
+  width: min(430px, 76vw);
+  filter: saturate(1.08);
+}
+.moon-aura::before { animation: orbitDrift 18s linear infinite; }
+.moon-aura::after { animation: orbitDrift 24s linear infinite reverse; }
+@keyframes orbitDrift {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+.eyebrow { text-shadow: 0 0 20px rgba(129,231,255,.28); }
+.title-script {
+  text-shadow: 0 2px 0 rgba(102,74,28,.35), 0 0 18px rgba(255,240,176,.68), 0 0 46px rgba(249,215,122,.3);
+}
+h1.title-main {
+  text-shadow: 0 2px 0 #777d9a, 0 5px 0 #282e49, 0 14px 32px rgba(0,0,0,.72), 0 0 38px rgba(129,231,255,.24);
+}
+.subtitle-sale {
+  border: 1px solid rgba(249,215,122,.42);
+  border-radius: 999px;
+  padding: 10px 22px;
+  background: linear-gradient(90deg, rgba(249,215,122,.04), rgba(249,215,122,.13), rgba(249,215,122,.04));
+  box-shadow: 0 0 24px rgba(249,215,122,.08), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.hero-description {
+  max-width: 650px;
+  text-wrap: pretty;
+}
+.realm-link {
+  position: relative;
+  overflow: hidden;
+  min-height: 60px;
+  padding: 14px 27px;
+  box-shadow: 0 10px 28px rgba(221,174,67,.2), 0 0 30px rgba(249,215,122,.2), inset 0 1px 0 #fff;
+}
+.realm-link::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -65%;
+  width: 42%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  animation: buttonShimmer 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes buttonShimmer {
+  0%, 58% { left: -65%; }
+  82%, 100% { left: 130%; }
+}
+.subscribe-btn {
+  border-color: rgba(151,255,177,.55);
+  background: linear-gradient(135deg, #36d66b, #128a49 58%, #0b653b);
+  color: #fff;
+  box-shadow: 0 9px 24px rgba(25,190,92,.2), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.starburst-badge {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border-color: var(--glass-line);
+  background: linear-gradient(135deg, rgba(39,31,88,.76), rgba(7,21,47,.88));
+  box-shadow: 0 16px 38px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.starburst-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.055) 48%, transparent 72%);
+  transform: translateX(-100%);
+  animation: cardSheen 9s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes cardSheen {
+  0%, 65% { transform: translateX(-100%); }
+  90%, 100% { transform: translateX(100%); }
+}
+.thumbnail-grid { gap: clamp(10px, 1.8vw, 18px); }
+.thumb-box {
+  border-radius: 18px;
+  border-color: rgba(249,215,122,.38);
+  box-shadow: 0 12px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
+  isolation: isolate;
+}
+.thumb-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, transparent 55%, rgba(4,7,22,.26));
+  pointer-events: none;
+}
+.thumb-box img {
+  transition: transform .65s cubic-bezier(.2,.75,.25,1), filter .5s ease;
+}
+.thumb-box:hover img { transform: scale(1.075); filter: saturate(1.12) brightness(1.06); }
+.author-badge {
+  border-color: rgba(249,215,122,.45);
+  background: linear-gradient(135deg, rgba(20,23,54,.9), rgba(5,8,24,.9));
+  box-shadow: 0 8px 24px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.disclaimer {
+  border-color: rgba(249,215,122,.2);
+  background: rgba(8,12,32,.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.modal-card {
+  border-color: rgba(255,226,151,.72);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(30,34,78,.97), rgba(5,9,28,.98));
+  box-shadow: 0 28px 90px rgba(0,0,0,.48), 0 0 55px rgba(154,123,255,.24), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.modal-close-btn { box-shadow: 0 8px 20px rgba(220,168,60,.2), inset 0 1px 0 rgba(255,255,255,.35); }
+
+/* Smooth entrance reveals */
+.reveal-ready .top-strip,
+.reveal-ready .hero-content,
+.reveal-ready .hero-scripture-ticker,
+.reveal-ready .subscribe-actions,
+.reveal-ready .starburst-badge,
+.reveal-ready .thumb-box,
+.reveal-ready .author-badge {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.reveal-ready .is-revealed {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+.thumb-box:nth-child(2) { transition-delay: .08s; }
+.thumb-box:nth-child(3) { transition-delay: .16s; }
+.thumb-box:nth-child(4) { transition-delay: .24s; }
+
+@media (max-width: 600px) {
+  body { padding: 9px 7px 26px; }
+  .poster-container {
+    padding: 17px 12px 22px;
+    border-radius: 22px;
+    border-left-color: rgba(255,224,151,.24);
+    border-right-color: rgba(255,224,151,.24);
+  }
+  .top-strip {
+    margin-bottom: 8px;
+    font-size: .73rem;
+    line-height: 1.65;
+    letter-spacing: 1.15px;
+  }
+  .top-strip small {
+    margin-top: 3px;
+    font-size: .68em;
+    letter-spacing: 1.8px;
+  }
+  .hero-section {
+    min-height: 0;
+    padding: 48px 3px 28px;
+  }
+  .moon-aura { width: min(280px, 76vw); }
+  .eyebrow { margin-bottom: 12px; font-size: .62rem; letter-spacing: 1.8px; }
+  .title-script { font-size: clamp(3.65rem, 17vw, 5.2rem); line-height: .98; }
+  h1.title-main {
+    margin-top: 3px;
+    font-size: clamp(2.85rem, 14vw, 4.4rem);
+    line-height: .98;
+    letter-spacing: .01em;
+  }
+  .subtitle-sale {
+    margin-top: 16px;
+    padding: 8px 16px;
+    font-size: .72rem;
+    letter-spacing: 2.3px;
+  }
+  .hero-description {
+    max-width: 390px;
+    margin-top: 16px;
+    padding: 0 5px;
+    font-size: .79rem;
+    line-height: 1.8;
+  }
+  .realm-link {
+    width: min(100%, 340px);
+    min-height: 56px;
+    margin-top: 22px;
+    padding: 12px 13px;
+    gap: 7px;
+    font-size: .7rem;
+    line-height: 1.55;
+    letter-spacing: .45px;
+  }
+  .realm-link .arrow { flex: 0 0 auto; font-size: 1.1rem; }
+  .hero-scripture-ticker { margin-top: 25px; }
+  .subscribe-actions { margin: 9px auto 23px; }
+  .subscribe-btn {
+    width: min(100%, 260px);
+    min-height: 47px;
+    padding: 12px 20px;
+    font-size: .74rem;
+  }
+  .starburst-badge {
+    margin-bottom: 20px;
+    padding: 19px 14px;
+    border-radius: 18px;
+  }
+  .starburst-badge h3 { font-size: .82rem; line-height: 1.8; }
+  .starburst-badge strong { margin: 7px 0; line-height: 1.55; }
+  .thumbnail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .thumb-box { aspect-ratio: 1 / 1.08; border-radius: 14px; }
+  .author-badge {
+    max-width: 100%;
+    padding: 10px 16px;
+    font-size: .65rem;
+    letter-spacing: 1.2px;
+  }
+  .disclaimer {
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px 12px;
+    border-radius: 14px;
+  }
+  .disclaimer p { max-width: none; font-size: .65rem; line-height: 1.65; }
+  .modal-backdrop { padding: 14px; }
+  .modal-card { padding: 25px 19px; border-radius: 22px; }
+}
+@media (max-width: 360px) {
+  .poster-container { padding-inline: 9px; }
+  .title-script { font-size: 3.45rem; }
+  h1.title-main { font-size: 2.65rem; }
+  .realm-link { font-size: .64rem; }
+  .starburst-badge h3 { font-size: .76rem; }
+}
+@media (hover: none) {
+  .thumb-box:hover { transform: none; }
+  .thumb-box:active { transform: scale(.975); }
+  .realm-link:active, .subscribe-btn:active { transform: scale(.975); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moon-aura::before, .moon-aura::after, .realm-link::before, .starburst-badge::before { animation: none !important; }
+  .reveal-ready .top-strip, .reveal-ready .hero-content,
+  .reveal-ready .hero-scripture-ticker, .reveal-ready .subscribe-actions,
+  .reveal-ready .starburst-badge, .reveal-ready .thumb-box,
+  .reveal-ready .author-badge { opacity: 1; transform: none; transition: none; }
+}
+
+  
+/* =========================================================
+   RECHARGE CARD — COMPACT PC + PHONE FIT
+   Keeps all existing wording and functionality unchanged.
+========================================================= */
+.hs-mini-button {
+  width: min(260px, calc(100vw - 28px)) !important;
+  max-width: calc(100vw - 28px) !important;
+  min-height: 42px !important;
+  padding: 10px 15px !important;
+  font-size: clamp(10px, 1.1vw, 12px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: .7px !important;
+  border-radius: 999px !important;
+  white-space: normal !important;
+  text-align: center !important;
+  transform-origin: center;
+  animation: hsButtonBuzz 4.8s ease-in-out infinite !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.32), 0 0 18px rgba(255,213,112,.18) !important;
+  z-index: 9998 !important;
+}
+
+.hs-recharge-card {
+  position: fixed !important;
+  right: max(14px, env(safe-area-inset-right)) !important;
+  left: auto !important;
+  bottom: max(18px, env(safe-area-inset-bottom)) !important;
+  top: auto !important;
+  box-sizing: border-box !important;
+  width: min(350px, calc(100vw - 28px)) !important;
+  max-width: calc(100vw - 28px) !important;
+  max-height: min(76vh, 620px) !important;
+  overflow-y: auto !important;
+  padding: clamp(16px, 3vw, 23px) !important;
+  border-radius: 20px !important;
+  gap: 10px !important;
+  box-shadow: 0 18px 55px rgba(0,0,0,.48), 0 0 28px rgba(185,151,255,.16) !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.hs-recharge-card .hs-card-icon {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  font-size: 12px !important;
+  margin-bottom: 4px !important;
+}
+
+.hs-recharge-card .hs-card-label {
+  font-size: 10px !important;
+  letter-spacing: 2px !important;
+  margin: 2px 0 !important;
+}
+
+.hs-recharge-card h2 {
+  font-size: clamp(21px, 4vw, 27px) !important;
+  line-height: 1.15 !important;
+  margin: 2px 0 5px !important;
+}
+
+.hs-recharge-card .hs-card-message,
+.hs-recharge-card .hs-card-footer {
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+  margin: 3px 0 !important;
+}
+
+.hs-recharge-card .hs-contact-heading {
+  font-size: 11px !important;
+  margin: 2px 0 !important;
+}
+
+.hs-recharge-card .hs-contact-link,
+.hs-recharge-card .hs-email-btn {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 40px !important;
+  padding: 10px 12px !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  overflow-wrap: anywhere;
+  border-radius: 12px !important;
+}
+
+.hs-recharge-card .hs-close-btn {
+  width: 30px !important;
+  height: 30px !important;
+  top: 9px !important;
+  right: 9px !important;
+  font-size: 20px !important;
+}
+
+@keyframes hsButtonBuzz {
+  0%, 88%, 100% { transform: translateX(0) rotate(0); }
+  89% { transform: translateX(-2px) rotate(-1deg); }
+  90% { transform: translateX(2px) rotate(1deg); }
+  91% { transform: translateX(-2px) rotate(-1deg); }
+  92% { transform: translateX(2px) rotate(1deg); }
+  93% { transform: translateX(0) rotate(0); }
+}
+
+@media (max-width: 600px) {
+  .hs-recharge-card {
+    right: max(10px, env(safe-area-inset-right)) !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  }
+
+  .hs-mini-button {
+    width: min(218px, calc(100vw - 24px)) !important;
+    min-height: 38px !important;
+    padding: 8px 12px !important;
+    font-size: 9px !important;
+    letter-spacing: .45px !important;
+  }
+
+  .hs-recharge-card {
+    width: min(320px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: 72dvh !important;
+    padding: 15px !important;
+    border-radius: 17px !important;
+  }
+
+  .hs-recharge-card .hs-card-message,
+  .hs-recharge-card .hs-card-footer {
+    font-size: 11px !important;
+  }
+
+  .hs-recharge-card .hs-contact-link,
+  .hs-recharge-card .hs-email-btn {
+    min-height: 38px !important;
+    font-size: 10px !important;
+    padding: 9px 10px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .hs-recharge-card {
+    right: max(8px, env(safe-area-inset-right)) !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  }
+
+  .hs-mini-button {
+    width: calc(100vw - 20px) !important;
+    font-size: 8px !important;
+  }
+  .hs-recharge-card {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    padding: 13px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-mini-button {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   RECHARGE CARD FLOATING BUTTON — SMALL + OPPOSITE WHATSAPP
+========================================================= */
+.hs-mini-button {
+  position: fixed !important;
+  left: auto !important;
+  right: 20px !important;
+  bottom: 24px !important;
+  top: auto !important;
+  width: 154px !important;
+  max-width: calc(50vw - 28px) !important;
+  min-height: 34px !important;
+  padding: 7px 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 9px !important;
+  line-height: 1.25 !important;
+  letter-spacing: .35px !important;
+  white-space: normal !important;
+  text-align: center !important;
+  border-radius: 13px !important;
+  transform-origin: center bottom !important;
+  animation: hsButtonBounce 1.9s ease-in-out infinite !important;
+  z-index: 9998 !important;
+}
+
+@keyframes hsButtonBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@media (max-width: 600px) {
+  .hs-mini-button {
+    left: auto !important;
+    right: 12px !important;
+    bottom: 16px !important;
+    width: 126px !important;
+    max-width: calc(50vw - 20px) !important;
+    min-height: 31px !important;
+    padding: 6px 8px !important;
+    font-size: 8px !important;
+    letter-spacing: .2px !important;
+    border-radius: 11px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .hs-mini-button {
+    left: auto !important;
+    right: 9px !important;
+    bottom: 13px !important;
+    width: 112px !important;
+    max-width: calc(50vw - 16px) !important;
+    font-size: 7px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-mini-button { animation: none !important; }
+}
+
+
+/* =========================================================
+   FINAL FLOATING POSITION + COMBINED BOUNCE AND BUZZ
+   Recharge button stays bottom-right, opposite WhatsApp.
+========================================================= */
+.hs-mini-button {
+  position: fixed !important;
+  left: auto !important;
+  right: max(14px, env(safe-area-inset-right)) !important;
+  bottom: max(18px, env(safe-area-inset-bottom)) !important;
+  top: auto !important;
+  z-index: 9999 !important;
+  animation: hsBounceAndBuzz 1.65s ease-in-out infinite !important;
+  will-change: transform;
+  transform-origin: center bottom !important;
+}
+
+/* The little side-to-side buzz happens during each upward bounce. */
+@keyframes hsBounceAndBuzz {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  18% {
+    transform: translate3d(-1px, -5px, 0) rotate(-1deg);
+  }
+  25% {
+    transform: translate3d(2px, -8px, 0) rotate(1deg);
+  }
+  32% {
+    transform: translate3d(-2px, -10px, 0) rotate(-1.2deg);
+  }
+  39% {
+    transform: translate3d(2px, -8px, 0) rotate(1deg);
+  }
+  46% {
+    transform: translate3d(-1px, -5px, 0) rotate(-.6deg);
+  }
+  54% {
+    transform: translate3d(0, -2px, 0) rotate(0deg);
+  }
+  65% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .hs-mini-button {
+    left: auto !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+    width: 126px !important;
+    max-width: calc(50vw - 18px) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .hs-mini-button {
+    left: auto !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    width: 112px !important;
+    max-width: calc(50vw - 14px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-mini-button {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* Heavenly Shares — Menorah page loader */
+.hs-page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(164, 93, 0, .35), transparent 48%),
+        linear-gradient(145deg, #160900 0%, #321600 48%, #090400 100%);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .75s ease, visibility .75s ease;
+}
+.hs-page-loader::before,
+.hs-page-loader::after {
+    content: "";
+    position: absolute;
+    width: min(78vw, 650px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.hs-page-loader::before {
+    background: radial-gradient(circle, rgba(255, 184, 36, .18), transparent 68%);
+    filter: blur(18px);
+    animation: hs-loader-glow 3s ease-in-out infinite alternate;
+}
+.hs-page-loader::after {
+    border: 1px solid rgba(255, 211, 105, .12);
+    box-shadow: 0 0 70px rgba(255, 173, 32, .12), inset 0 0 70px rgba(255, 173, 32, .08);
+}
+.hs-loader-content {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 760px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.hs-loader-image-wrap {
+    width: min(76vw, 590px);
+    max-height: 57vh;
+    display: grid;
+    place-items: center;
+    filter: drop-shadow(0 18px 36px rgba(255, 174, 29, .28));
+    animation: hs-menorah-float 3.5s ease-in-out infinite;
+}
+.hs-loader-image {
+    display: block;
+    width: 100%;
+    max-height: 57vh;
+    object-fit: contain;
+    border-radius: 16px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 67%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 67%, transparent 100%);
+}
+.hs-loader-brand {
+    margin: 18px 0 0;
+    color: #ffe7a1;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 3vw, 27px);
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-shadow: 0 0 18px rgba(255, 196, 66, .55);
+}
+.hs-loader-caption {
+    margin: 9px 0 0;
+    color: rgba(255, 235, 190, .78);
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.hs-loader-progress {
+    width: min(220px, 58vw);
+    height: 3px;
+    margin-top: 22px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: rgba(255, 222, 151, .2);
+}
+.hs-loader-progress span {
+    display: block;
+    width: 42%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #b87508, #fff0a6, #d99a22);
+    box-shadow: 0 0 12px rgba(255, 211, 105, .85);
+    animation: hs-loader-progress 1.5s ease-in-out infinite;
+}
+.hs-page-loader.hs-loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+@keyframes hs-menorah-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.012); }
+}
+@keyframes hs-loader-glow {
+    from { transform: scale(.88); opacity: .65; }
+    to { transform: scale(1.08); opacity: 1; }
+}
+@keyframes hs-loader-progress {
+    0% { transform: translateX(-115%); }
+    100% { transform: translateX(250%); }
+}
+@media (max-width: 600px) {
+    .hs-page-loader { padding: 16px; }
+    .hs-loader-image-wrap, .hs-loader-image { width: min(88vw, 480px); max-height: 48vh; }
+    .hs-loader-brand { letter-spacing: .16em; }
+    .hs-loader-caption { font-size: 10px; letter-spacing: .12em; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hs-page-loader, .hs-loader-image-wrap, .hs-page-loader::before,
+    .hs-loader-progress span { animation: none !important; transition: none !important; }
+}
+
+
+
+
+
+</style>
+  <link rel="stylesheet" href="floating-widgets.css">
+  <link rel="stylesheet" href="scripture-ticker.css">
+  <script src="floating-widgets.js" defer></script>
 </head>
-<body class="min-h-screen flex flex-col justify-between p-4 md:p-8 relative">
 
-    <!-- Heavenly Shares Menorah Page Loader -->
+<body>
+
+  <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+  <!-- Heavenly Shares Menorah Page Loader -->
     <div id="hsPageLoader" class="hs-page-loader" role="status" aria-live="polite" aria-label="Loading Heavenly Shares">
         <div class="hs-loader-content">
             <div class="hs-loader-image-wrap">
@@ -314,661 +1361,471 @@
         </div>
     </div>
 
+  <main class="poster-container">
 
-    <!-- Cosmic Background Canvas & Nebula Effects -->
-    <canvas id="spaceCanvas"></canvas>
-    <div class="nebula-orb bg-amber-500 w-[450px] h-[450px] top-[-10%] left-[10%]"></div>
-    <div class="nebula-orb bg-indigo-600 w-[550px] h-[550px] bottom-[10%] right-[-5%]" style="animation-delay: -6s;"></div>
-    <div class="nebula-orb bg-yellow-600 w-[350px] h-[350px] top-[40%] right-[30%]" style="animation-delay: -12s;"></div>
-
-    <!-- Navigation Header with Admin Trigger Button -->
-    <header class="w-full max-w-4xl mx-auto flex justify-between items-center z-10 mb-6 py-2">
-        <div class="flex items-center gap-2">
-            <i class="fa-solid fa-cloud-sun text-gold text-2xl"></i>
-            <span class="font-serif font-bold tracking-wider text-sm md:text-base text-yellow-100 uppercase">Heavenly Shares</span>
-        </div>
-        
-        <!-- Admin Access Button -->
-        <button onclick="openAdminModal()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yellow-500/10 hover:bg-yellow-500/20 text-gold border border-yellow-500/40 text-xs font-semibold tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(255,215,0,0.15)]">
-            <i class="fa-solid fa-user-shield"></i>
-            <span>Admin Portal</span>
-        </button>
+    <header class="top-strip">
+      Revealing the Secret of Abundance
+      <small>Amidst Hardship and Economic Crisis</small>
     </header>
 
-    <!-- Main Content Container -->
-    <main class="w-full max-w-4xl mx-auto z-10 flex flex-col gap-8 my-auto py-2">
+    <section class="hero-section" aria-labelledby="main-title">
+      <div class="moon-aura" aria-hidden="true"></div>
 
-        <!-- Hero Header -->
-        <div class="text-left space-y-3">
-            <div class="inline-flex items-center justify-center p-3 rounded-full bg-yellow-500/10 border border-yellow-500/30 mb-1 shadow-[0_0_20px_rgba(255,215,0,0.2)]">
-                <i class="fa-solid fa-crown text-3xl text-gold"></i>
-            </div>
-            <h1 class="text-3xl md:text-5xl font-serif font-extrabold tracking-wide gold-shine uppercase">
-                Heavenly Shares
-            </h1>
-            
-              <div class="mt-6 pt-4 border-t border-yellow-500/10 flex items-center justify-between text-xs text-yellow-400/80">
-                <p class="text-left text-gray-300 text-sm md:text-base max-w-xl mx-0 font-light leading-relaxed">
-                Welcome to God's Rest-Heaven's unlimited economy, empowering  you to live
-                 a life free from economic hardship.
-            </p>
-                    <span><i class="fa-solid fa-bolt mr-1.5"></i> Hebrew 4:8-11</span>
-                  
-                </div>
-           
-
-        <!-- Sectional Glassmorphism Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-            <!-- Card 1: Unlimited Economy -->
-            <section class="glass-card rounded-2xl p-6 md:p-8 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="p-2.5 rounded-xl bg-yellow-500/20 text-gold border border-yellow-500/30">
-                            <i class="fa-solid fa-earth-americas text-lg"></i>
-                        </div>
-                        <h2 class="text-xl font-serif font-bold text-yellow-100">Heaven's Unlimited Economy</h2>
-                    </div>
-                    <p class="text-gray-300 text-sm leading-relaxed">
-                        Heavenly Shares now on sale <a class="recharge-link" href="#account-activation">RECHARGE</a> is God's own network that ushers/HOTSPOT'S you into The Heaven's unlimited economy, enabling you to live a life free from hardship and crisis! This enables you to have the fulfillment you desire. <a class="recharge-link" href="#account-activation">RECHARGE</a> now and be part of the Heaven's Economy!
-                    </p>
-
-                     <div class="p-3 rounded-xl bg-black/40 border border-yellow-500/20 text-xs text-yellow-200/90 italic">
-                        "Immeditately you with a vaild HEavenly Shares recharge card , Heavenly Shares connects you Automatically, inrespective of your location in or outside the world  -Everywhere -Everytime!"
-                    </div>
-                </div>
-                <div class="mt-6 pt-4 border-t border-yellow-500/10 flex items-center justify-between text-xs text-yellow-400/80">
-                    <span><i class="fa-solid fa-bolt mr-1.5"></i> Heaven's Hot Spot</span>
-                    <span>Status: Active</span>
-                </div>
-            </section>
-
-            <!-- Card 2: Immediate Manifestation -->
-            <section class="glass-card rounded-2xl p-6 md:p-8 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="p-2.5 rounded-xl bg-amber-500/20 text-gold border border-yellow-500/30">
-                            <i class="fa-solid fa-seedling text-lg"></i>
-                        </div>
-                        <h2 class="text-xl font-serif font-bold text-yellow-100">Immediate Manifestation</h2>
-                    </div>
-                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
-                        Immediately you <a class="recharge-link" href="#account-activation">RECHARGE</a>, <strong class="text-gold font-semibold">don't expect any reply, just expect results!</strong> This Heavenly Shares works through direct  alignment across  divine economic structures, immidately you <a class="recharge-link" href="#account-activation">RECHARGE</a> with a valid password.
-                    </p>
-                    <div class="p-3 rounded-xl bg-black/40 border border-yellow-500/20 text-xs text-yellow-200/90 italic">
-                        "Expect Tangible Positive Results in Your Life when you<a class="recharge-link" href="#account-activation"> RECHARGE</a>."
-                    </div>
-                </div>
-                <div class="mt-6 pt-4 border-t border-yellow-500/10 flex items-center justify-between text-xs text-yellow-400/80">
-                    <span><i class="fa-solid fa-clock mr-1.5"></i> Direct Alignment</span>
-                    <span>Instant Effect</span>
-                </div>
-            </section>
-
-            <!-- Card 3: Disclaimer & Warning -->
-            <section class="glass-card rounded-2xl p-6 md:p-8 flex flex-col justify-between md:col-span-2">
-                <div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="p-2.5 rounded-xl bg-red-500/20 text-red-300 border border-red-500/40">
-                            <i class="fa-solid fa-triangle-exclamation text-lg"></i>
-                        </div>
-                        <h2 class="text-xl font-serif font-bold text-red-400">DISCLAIMER/ WARNING</h2>
-                    </div>
-                    <ul class="space-y-3 text-gray-300 text-sm leading-relaxed">
-                        <li class="flex items-start gap-3">
-                            <svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
-<path d="m8 12 2.5 2.5L16 9"></path>
-</svg>
-<span>Heavenly shares <a class="recharge-link" href="#account-activation">RECHARGE</a> is free for all first-time users. Every first-timer is expected to <a class="recharge-link" href="#account-activation">RECHARGE</a> with one free heavenly shares (password); when you see that it is working, you can then buy and <a class="recharge-link" href="#account-activation">RECHARGE</a> as needed.</span>
-</li>
-<li class="flex items-start gap-3">
-<svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
-<path d="m8 12 2.5 2.5L16 9"></path>
-</svg>
-<span>Having read and understood how the Heavenly Shares works, Test with the free <a class="recharge-link" href="#account-activation">recharge</a> card/password first and continue only if it works for you.</span>
-</li>
-<li class="flex items-start gap-3">
-<svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
-<path d="m8 12 2.5 2.5L16 9"></path>
-</svg>
-<span>When you <a class="recharge-link" href="#account-activation">RECHARGE</a> with an INVAILD Heavenly Shares <a class="recharge-link" href="#account-activation">recharge</a> card/password, do not expect a response or notification,But there will be NO EFFECT/ NO RESULT; so be
-sure to get your Heavenly Shares Recharge card from the right source as indicated here in this page. </span>
-
-<li class="flex items-start gap-3">
-<svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
-<path d="m8 12 2.5 2.5L16 9"></path>
-</svg>
-<span>Each Heavenly Shares <a class="recharge-link" href="#account-activation">recharge</a> card/password is single-use. Reusing it will make it invalid and disconnect you from the system.</span>
-</li>
-<li class="flex items-start gap-3">
-<svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
-<path d="m8 12 2.5 2.5L16 9"></path>
-</svg>
-
-<span>When you  <a class="recharge-link" href="#account-activation">recharge</a> with a VALID Heavenly Shares recharge card don't expect any respones, just EXPECT the EFFECTS/RESULTS; A VAILD RECHARGE CONNECTS you into the Heaven's unlimited Economy
-and the effects/results is instantaneously from the moment you recharge till the next SEVEN (7) days.</span>
-</li>
-<li class="flex items-start gap-3">
-<svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"> 
-<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
-<path d="m8 12 2.5 2.5L16 9"></path>
-</svg>
-
-
-<span><a class="recharge-link" href="#account-activation">RECHARGE</a> every seven days interval to keep enjoying the full Heavenly Shares services; each valid <a class="recharge-link" href="#account-activation">recharge</a> lasts for seven days only.</span>
-</li>
-<li class="flex items-start gap-3">
-<svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
-<path d="m8 12 2.5 2.5L16 9"></path>
-</svg>
-<span>You can <a class="recharge-link" href="#account-activation">recharge</a> using any device.</span>
-</li>
-</ul>
-</div>
-
-
-<div class="mt-6 pt-4 border-t border-red-500/20 flex items-center justify-between text-xs text-red-300">
-<span><i class="fa-solid fa-shield-halved mr-1.5"></i></span>
-<span></span>
-</div>
-</section>
-
-        </div>
-
-        <!-- Subscriber Payment & Activation Section -->
-        <section id="account-activation" class="glass-card rounded-2xl p-6 md:p-8 border-2 border-yellow-500/50 shadow-[0_0_30px_rgba(255,215,0,0.15)] relative scroll-mt-4">
-            
-            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-yellow-500/20">
-                <div class="p-3 rounded-xl bg-yellow-500/20 text-gold border border-yellow-500/40">
-                    <i class="fa-solid fa-key text-xl"></i>
-                </div>
-                <div>
-                    <h2 class="text-2xl font-serif font-bold text-yellow-100">Account Activation & Password Entry</h2>
-                    <p class="text-xs text-yellow-400/80">Follow the instructions below to receive your one time password (OTP) so you can <a class="recharge-link" href="#account-activation">RECHARGE</a></p>
-                </div>
-            </div>
-
-                          
+      <div class="hero-content">
         
-                <div class="flex items-start gap-1 pt-1">
-                    <span class="flex items-center justify-center bg-yellow-500 text-black font-bold rounded-full w-6 h-6 text-xs flex-shrink-0 mt-0.5">1</span>
-                    <p class="block flex-1 min-w-0 text-left text-xs text-gray-300">
-                      If you have gotten the HEAVENLY SHARES Valid Password,
-                      type your Full Name and type the Password below then Press Ok.
+        <span class="title-script">Heavenly</span>
 
-                    </p>
-                </div>
+        <h1 class="title-main" id="main-title">Shares</h1>
 
-                <div class="flex items-start gap-2">
-                    <span class="flex items-center justify-center bg-yellow-500 text-black font-bold rounded-full w-6 h-6 text-xs flex-shrink-0 mt-0.5">2</span>
-                    <p class="block flex-1 min-w-0 text-left text-xs text-gray-300">
-                     Ensure to resubscribe within every seven days interval,so as to keep enjoying 
-                     the full Heavenly Shares Service. 
-                    </p>
-                </div>
+        <div class="subtitle-sale">NOW ON SALE</div>
 
-
-
-                <div class="flex items-start gap-3">
-                    <span class="flex items-center justify-center bg-yellow-500 text-black font-bold rounded-full w-6 h-6 text-xs flex-shrink-0 mt-0.5">3</span>
-                    <p class="block flex-1 min-w-0 text-left text-xs text-gray-300">
-                     And You'll be Automatically Connected to Enjoy the Full Heavenly Shares services as already indicated.
-                     Thus -Enjoying The Fulfilled Life You Deserve!
-                     Stay Connected!    
-                     You can Read the instructions on the HEAVENLY SHARES Recharge card for More information
-
-                    </p>
-                </div>
-            </div>
-
-            <!-- Subscriber Validation Form -->
-            <form id="subscriberForm" onsubmit="handleSubscriberSubmit(event)" class="space-y-4">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label for="subName" class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-2">
-                            <i class="fa-solid fa-user text-gold mr-1.5"></i> Full Name
-                        </label>
-                        <input type="text" id="subName" required placeholder="Enter your full name" 
-                            class="w-full px-4 py-3 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all">
-                    </div>
-
-                    <div>
-                        <label for="subPassword" class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-2">
-                            <i class="fa-solid fa-lock text-gold mr-1.5"></i> Password / OTP
-                        </label>
-                        <input type="text" id="subPassword" required placeholder="Enter active OTP password" 
-                            class="w-full px-4 py-3 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all font-mono">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                        <label for="subState" class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-2">State</label>
-                        <input type="text" id="subState" required placeholder="Enter your state"
-                            class="w-full px-4 py-3 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all">
-                    </div>
-                    <div>
-                        <label for="subCounty" class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-2">County</label>
-                        <input type="text" id="subCounty" required placeholder="Enter your county"
-                            class="w-full px-4 py-3 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all">
-                    </div>
-                    <div>
-                        <label for="subOccupation" class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-2">Occupation</label>
-                        <input type="text" id="subOccupation" required placeholder="Enter your occupation"
-                            class="w-full px-4 py-3 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all">
-                    </div>
-                </div>
-
-                <!-- Submit Button -->
-                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-yellow-500 via-amber-500 to-yellow-600 hover:from-yellow-400 hover:to-amber-500 text-black font-bold text-sm uppercase tracking-wider shadow-[0_0_20px_rgba(255,215,0,0.3)] transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-key"></i> RECHARGE
-                </button>
-            </form>
-
-
-            <p id="localDemoNotice" class="hidden mt-3 text-center text-xs text-amber-300">
-                Local demo mode: sign-in is simulated only; no subscription is activated.
-            </p>
-
-            <!-- Status Alert Box -->
-            <div id="statusAlert" class="hidden mt-4 p-4 rounded-xl text-center text-sm font-semibold borde
-            
-            <div class="mt-8 pt-4 border-t border-yellow-500/10 flex justify-between items-center text-xs text-gray-500">
-                <span>Heavenly Shares Secured Engine</span>
-                <a href="index002.html" class="text-yellow-400/80 hover:text-yellow-300 transition-colors">Home page</a>
-            </div>
-        </section>
-
-    </main>
-
-    <div class="w-full max-w-4xl mx-auto flex justify-center pt-4 z-10">
-        <a href="index.html" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 text-black font-bold text-sm uppercase tracking-wider shadow-lg transition-all">
-            Home
-        </a>
-    </div>
-
-    <!-- Footer -->
-    <footer class="w-full max-w-4xl mx-auto text-left text-xs text-gray-500 pt-8 pb-4 z-10">
-        <p>&copy; Heavenly Shares Divine Network. All celestial rights reserved.</p>
-    </footer>
-
-    <!-- Recharge card trigger -->
-    <button
-        type="button"
-        id="hsMiniButton"
-        class="hs-mini-button hs-visible hs-mini-button-buzz"
-        aria-expanded="false"
-        aria-controls="hsRechargeCard"
-    >
-     GET HEAVENLY SHARES RECHARGE CARD
-    </button>
-
-    <!-- Heavenly Shares Recharge Card -->
-    <div class="hs-recharge-card" id="hsRechargeCard" role="region" aria-label="Heavenly Shares Recharge Card information" hidden>
-        <button class="hs-close-btn" id="hsCloseCard" type="button" aria-label="Close recharge card">&times;</button>
-        <div class="hs-card-icon" aria-hidden="true">GET</div>
-        <p class="hs-card-label">HEAVENLY SHARES</p>
-        <h2>Recharge Card</h2>
-        <p class="hs-card-message">
-            To obtain this Heavenly Shares Recharge Card, contact an authorized
-            Heavenly Shares Representative for information about the recharge card,
-            current price, and further enquiries.
+        <p class="hero-description">
+          Embark on the Journey of Spiritual Reflection,wealth,Divine Protection,Purpose,
+          Power and the Pursuit of a Fulfilled Life.
         </p>
-        <div class="hs-card-divider"></div>
-        <p class="hs-contact-heading">Contact an Authorized Representative</p>
-        <a class="hs-contact-link" href="tel:+2348168496944"><span aria-hidden="true">GET</span> Call +234 816 849 6944</a>
-        <a class="hs-contact-link" href="tel:+2348073140488"><span aria-hidden="true">GET</span> Call +234 807 314 0488</a>
-        <a class="hs-email-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=adinacjoseph@gmail.com&su=Heavenly%20Shares%20Recharge%20Card%20Enquiry&body=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Heavenly%20Shares%20Recharge%20Card%2C%20its%20current%20price%2C%20and%20how%20to%20obtain%20it."
+
+        <!-- PRIMARY LINK: opens index001.html -->
+        <a class="realm-link" href="index001.html">
+          <span>✧ Enter the Heavenly Rest
+             <p> Hebrew 4 vs 8-11 NKJV </p>  <p>  <p> Psalm 91 :1-16(KJV)</p> </span>
+          <span class="arrow" aria-hidden="true">⟶</span>
+        </a>
+      </div>
+
+      <div class="hero-scripture-ticker hero-scripture-ticker-flow" role="region" aria-label="Slowly scrolling scripture references">
+        <p class="scripture-ticker-accessible">
+          Scripture references: Matthew 4:16, John 3:16, 1st Corinthians 2:9, Isaiah 54:15-17,
+          Proverbs 4:18, Psalm 102:13, Psalm 23:1-6, Galatians 2:20, 2nd Timothy 1:7,
+          Romans 8:15-16, Romans 8:1, and Isaiah 60:2.
+        </p>
+        <div class="scripture-ticker-track" aria-hidden="true">
+          <div class="scripture-ticker-group">
+            <code>Matthew 4:16</code><code>John 3:16</code><code>1st Corinthians 2:9</code>
+            <code>Isaiah 54:15-17</code><code>Proverbs 4:18</code><code>Psalm 102:13</code>
+            <code>Psalm 23:1-6</code><code>Galatians 2:20</code><code>2nd Timothy 1:7</code>
+            <code>Romans 8:15-16</code><code>Romans 8:1</code><code>Isaiah 60:2</code>
+          </div>
+          <div class="scripture-ticker-group" aria-hidden="true">
+            <code>Matthew 4:16</code><code>John 3:16</code><code>1st Corinthians 2:9</code>
+            <code>Isaiah 54:15-17</code><code>Proverbs 4:18</code><code>Psalm 102:13</code>
+            <code>Psalm 23:1-6</code><code>Galatians 2:20</code><code>2nd Timothy 1:7</code>
+            <code>Romans 8:15-16</code><code>Romans 8:1</code><code>Isaiah 60:2</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECONDARY ACTION -->
+    <nav class="subscribe-actions" aria-label="Main actions">
+      <a class="subscribe-btn" href="subscription.html">
+        Recharge
+      </a>
+    </nav>
+
+    <section class="footer-section" aria-label="Heavenly Shares highlights">
+
+      <div
+        class="starburst-badge"
+        role="button"
+        tabindex="0"
+        onclick="showLightbox(
+          'Free Life-Line Package',
+          'Includes Leadership Nuggets, You & Your Destiny, and the Road Map to Heaven.'
+        )"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showLightbox('Free Life-Line Package','Includes Leadership Nuggets, You & Your Destiny, and the Road Map to Heaven.')}"
+      >
+        <h3>
+          For every generation there is a frequency band.
+          <strong>Heavenly Shares is The Frequency Band of This Generation!</strong>
+          Discover it! Break into it! and Speak the Language!
+        </h3>
+      </div>
+
+      <div class="thumbnail-grid" id="thumbnailGrid">
+
+        <button
+          type="button"
+          class="thumb-box"
+          aria-label="Explore Financial Abundance Reserve"
+          onclick="showLightbox(
+            'Financial Abundance Reserve',
+            'Explore reflections on financial wisdom, preparation and abundance.'
+          )"
+        >
+          <img src="datas/money.jpg" alt="Money representing financial abundance" loading="lazy">
+        </button>
+
+        <button
+          type="button"
+          class="thumb-box"
+          aria-label="Explore Euro Currency Portfolio"
+          onclick="showLightbox(
+            'Euro Currency Portfolio',
+            'Explore global finance, responsible planning and wealth-growth insights.'
+          )"
+        >
+          <img src="datas/euro.jpg" alt="Euro banknotes" loading="lazy">
+        </button>
+
+        <button
+          type="button"
+          class="thumb-box"
+          aria-label="Explore Everlasting Stream Fountain"
+          onclick="showLightbox(
+            'Everlasting Stream Fountain',
+            'A symbol of renewal, hope and continuous spiritual growth.'
+          )"
+        >
+          <img src="datas/fame.jpg" alt="Flowing fountain surrounded by greenery" loading="lazy">
+        </button>
+
+        <button
+          type="button"
+          class="thumb-box"
+          aria-label="Explore Golden Nuggets Collection"
+          onclick="showLightbox(
+            'Golden Nuggets Collection',
+            'Discover meaningful lessons, practical wisdom and personal growth principles.'
+          )"
+        >
+          <img src="datas/coins.jpg" alt="Golden coins representing prosperity" loading="lazy">
+        </button>
+
+      </div>
+
+      <div class="author-section">
+        <div class="author-badge">ADINA CHISOM JOSEPH</div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- INFORMATION MODAL -->
+  <div
+    class="modal-backdrop"
+    id="customModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-describedby="modalBody"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <h3 id="modalTitle">Heavenly Shares</h3>
+
+      <p id="modalBody">
+        Discover the message of Heavenly Shares.
+      </p>
+
+      <button
+        type="button"
+        class="modal-close-btn"
+        onclick="closeModal()"
+      >
+        Continue
+      </button>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    id="hsMiniButton"
+    class="hs-mini-button hs-visible hs-mini-button-buzz"
+    aria-expanded="false"
+    aria-controls="hsRechargeCard"
+  >
+    GET HEAVENLY SHARES RECHARGE CARD
+  </button>
+
+  <div class="hs-recharge-card" id="hsRechargeCard" role="region" aria-label="Heavenly Shares Recharge Card information" hidden>
+    <button class="hs-close-btn" id="hsCloseCard" type="button" aria-label="Close recharge card">&times;</button>
+    <div class="hs-card-icon" aria-hidden="true">GET</div>
+    <p class="hs-card-label">HEAVENLY SHARES</p>
+    <h2>Recharge Card</h2>
+    <p class="hs-card-message">
+      To obtain this Heavenly Shares Recharge Card, contact an authorized
+      Heavenly Shares Representative for information about the recharge card,
+      current price, and further enquiries.
+    </p>
+    <div class="hs-card-divider"></div>
+    <p class="hs-contact-heading">Contact an Authorized Representative</p>
+    <a class="hs-contact-link" href="tel:+2348168496944"><span aria-hidden="true">GET</span> Call +234 816 849 6944</a>
+    <a class="hs-contact-link" href="tel:+2348073140488"><span aria-hidden="true">GET</span> Call +234 807 314 0488</a>
+     <a
+  class="hs-email-btn"
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=adinacjoseph@gmail.
+  com&su=Heavenly%20Shares%20Recharge%20Card%20Enquiry&body
+  =Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Heavenly
+  %20Shares%20Recharge%20Card%2C%20its%20current%20price%2C%20and%20how%20to%20obtain%20it."
   target="_blank"
   rel="noopener noreferrer"
 >
   ✉ adinacjoseph@gmail.com
 </a>
-        <p class="hs-card-footer">Get informed. Contact an authorized representative.</p>
+    <p class="hs-card-footer">Get informed. Contact an authorized representative.</p>
+  </div>
+
+  <a
+    href="https://wa.me/2348147376573?text=Hello%2C%20I%20need%20the%20Heavenly%20Shares%20password%20so%20I%20can%20subscribe."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="hs-whatsapp-float"
+    title="Chat with Heavenly Shares on WhatsApp"
+    aria-label="Chat with Heavenly Shares on WhatsApp"
+  >
+    <svg class="hs-whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M16 3.5a12 12 0 0 0-10.2 18.3L4.2 28l6.4-1.7A12 12 0 1 0 16 3.5Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <path d="M11.4 9.7c-.4-.5-.8-.5-1.2-.5h-.9c-.4 0-.9.2-1.2.6-.4.4-1.5 1.5-1.5 3.6s1.5 4.2 1.7 4.5c.2.3 3 4.8 7.4 6.5 3.7 1.4 4.4 1.1 5.2 1 .8-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.9-.5-.5-.2-2.4-1.2-2.8-1.3-.4-.1-.7-.2-1 .3-.3.5-1.1 1.3-1.3 1.5-.2.3-.5.3-1 .1-.5-.2-1.9-.7-3.5-2.1-1.3-1.1-2.1-2.6-2.4-3.1-.3-.5 0-.7.2-.9.2-.2.5-.6.7-.8.2-.3.1-.6 0-.8-.1-.2-1-2.4-1.4-3.3Z" fill="currentColor"/>
+    </svg>
+  </a>
+
+
+  <div class="disclaimer">
+      <p>
+        Website Developed by
+        <a href="https://ukwekepher.github.io/Jajamane-CharlieTech/" target="_blank" rel="noopener noreferrer">
+          <strong>Jajamane &amp; Charlie Tech</strong>
+        </a>
+      </p>
     </div>
 
-    <!-- Floating WhatsApp Action Button -->
-    <a
-        href="https://wa.me/2348147376573?text=Hello%2C%20I%20need%20the%20Heavenly%20Shares%20password%20so%20I%20can%20subscribe."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hs-whatsapp-float"
-        title="Chat with Heavenly Shares on WhatsApp"
-        aria-label="Chat with Heavenly Shares on WhatsApp"
-    >
-        <svg class="hs-whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            <path d="M16 3.5a12 12 0 0 0-10.2 18.3L4.2 28l6.4-1.7A12 12 0 1 0 16 3.5Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
-            <path d="M11.4 9.7c-.4-.5-.8-.5-1.2-.5h-.9c-.4 0-.9.2-1.2.6-.4.4-1.5 1.5-1.5 3.6s1.5 4.2 1.7 4.5c.2.3 3 4.8 7.4 6.5 3.7 1.4 4.4 1.1 5.2 1 .8-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.9-.5-.5-.2-2.4-1.2-2.8-1.3-.4-.1-.7-.2-1 .3-.3.5-1.1 1.3-1.3 1.5-.2.3-.5.3-1 .1-.5-.2-1.9-.7-3.5-2.1-1.3-1.1-2.1-2.6-2.4-3.1-.3-.5 0-.7.2-.9.2-.2.5-.6.7-.8.2-.3.1-.6 0-.8-.1-.2-1-2.4-1.4-3.3Z" fill="currentColor"/>
-        </svg>
-    </a>
+  <script>
+    /* ==========================================
+       COSMIC STARFIELD
+    ========================================== */
+    (() => {
+      const canvas = document.getElementById("galaxy-canvas");
+      const ctx = canvas.getContext("2d");
 
+      if (!ctx) return;
 
-    <!-- ADMIN MODAL PORTAL (Protected by Credentials) -->
-    <div id="adminModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden transition-opacity duration-300">
-        
-        <div class="w-full max-w-md bg-space-deep border-2 border-yellow-500/50 rounded-2xl p-6 md:p-8 shadow-[0_0_50px_rgba(255,215,0,0.2)] relative">
-            
-            <!-- Close Modal Button -->
-            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors p-2">
-                <i class="fa-solid fa-xmark text-xl"></i>
-            </button>
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let nebulaDust = [];
+      let animationId = null;
 
-            <!-- ADMIN LOGIN VIEW -->
-            <div id="adminLoginView">
-                <div class="text-center mb-6">
-                    <div class="inline-flex p-3 rounded-full bg-yellow-500/10 text-gold mb-2 border border-yellow-500/30">
-                        <i class="fa-solid fa-shield-halved text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-serif font-bold text-yellow-100">Admin Authentication</h3>
-                    <p class="text-xs text-gray-400 mt-1">Enter credentials to manage Heavenly Shares OTPs</p>
-                </div>
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
 
-                <div id="adminLoginAlert" class="hidden mb-4 p-3 rounded-xl bg-red-950/80 border border-red-500/50 text-red-300 text-xs text-center">
-                    Invalid username or password. Access denied.
-                </div>
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-1">Username</label>
-                        <input type="text" id="adminUser" required placeholder="Enter Admin Username" 
-                            class="w-full px-4 py-2.5 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400">
-                    </div>
+        width = window.innerWidth;
+        height = window.innerHeight;
 
-                    <div>
-                        <label class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-1">Password</label>
-                        <input type="password" id="adminPass" required placeholder="Enter Admin Password" 
-                            class="w-full px-4 py-2.5 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400">
-                    </div>
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
 
-                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 text-black font-bold text-xs uppercase tracking-wider shadow-lg transition-all">
-                        Authenticate
-                    </button>
-                </form>
-            </div>
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            <!-- ADMIN DASHBOARD PANEL VIEW -->
-            <div id="adminDashView" class="hidden">
-                <div class="text-center mb-4">
-                    <span class="inline-block px-3 py-1 rounded-full bg-yellow-500/20 text-gold border border-yellow-500/40 text-[10px] font-bold tracking-widest uppercase">
-                        LOGGED IN: ADINA C. JOSEPH
-                    </span>
-                    <h3 class="text-xl font-serif font-bold text-yellow-100 mt-2">OTP Dispatch Controller</h3>
-                </div>
+        const starCount = Math.min(
+          180,
+          Math.floor((width * height) / 5500)
+        );
 
-                <div id="adminDashAlert" class="hidden mb-3 p-2.5 rounded-xl text-xs text-center border"></div>
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() * 1.6 + 0.3,
+          alpha: Math.random(),
+          speed: Math.random() * 0.008 + 0.002
+        }));
 
-                <!-- Custom OTP Input -->
-                <div class="mb-4">
-                    <label class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-1">Custom OTP (Optional)</label>
-                    <input type="text" id="customOtpInput" placeholder="e.g., DIVINE-777 (or leave blank for random)" 
-                        class="w-full px-4 py-2.5 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 font-mono">
-                </div>
+        nebulaDust = Array.from({ length: 5 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 180 + 100,
+          color: [
+            "rgba(138, 43, 226, 0.10)",
+            "rgba(30, 144, 255, 0.08)",
+            "rgba(255, 215, 122, 0.05)"
+          ][Math.floor(Math.random() * 3)]
+        }));
 
-                <!-- Dispatch & Clear Action Buttons -->
-                <div class="grid grid-cols-1 gap-2 mb-6">
-                    <button onclick="dispatchOtp()" class="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 text-black font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i> Dispatch Single-Use OTP
-                    </button>
-                    <button onclick="clearOtp()" class="w-full py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 border border-gray-600 font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-trash-can"></i> Revoke Current OTP
-                    </button>
-                </div>
+        drawCosmos(!reduceMotion.matches);
+      }
 
-                <!-- Active OTP Real-time Status Card -->
-                <div class="p-4 rounded-xl bg-black/80 border-2 border-dashed border-yellow-500/40 text-center">
-                    <span class="text-[10px] text-gray-400 uppercase tracking-wider block">Active Single-Use OTP State</span>
-                    <div id="activeOtpDisplay" class="text-2xl font-mono font-extrabold text-gold my-1 tracking-widest">NONE</div>
-                    <span id="activeOtpStatusBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gray-800 text-gray-400 border border-gray-600">
-                        Empty / Waiting
-                    </span>
-                </div>
+      function drawCosmos(animate = true) {
+        ctx.clearRect(0, 0, width, height);
 
-                <!-- Logout Button -->
-                <button onclick="adminLogout()" class="w-full mt-4 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/80 text-red-300 border border-red-500/30 text-xs font-semibold transition-all">
-                    Logout Admin
-                </button>
-            </div>
+        nebulaDust.forEach((nebula) => {
+          const gradient = ctx.createRadialGradient(
+            nebula.x,
+            nebula.y,
+            0,
+            nebula.x,
+            nebula.y,
+            nebula.radius
+          );
 
-        </div>
-    </div>
+          gradient.addColorStop(0, nebula.color);
+          gradient.addColorStop(1, "transparent");
 
-
-    <!-- JavaScript Cosmic Renderer & Single-Use OTP Engine -->
-    <script>
-        // Space Canvas Stars Generator
-        const canvas = document.getElementById('spaceCanvas');
-        const ctx = canvas.getContext('2d');
-        let stars = [];
-
-        function initCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            stars = [];
-            for (let i = 0; i < 90; i++) {
-                stars.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    size: Math.random() * 2 + 0.5,
-                    alpha: Math.random(),
-                    speed: Math.random() * 0.02 + 0.005
-                });
-            }
-        }
-
-        function animateStars() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            stars.forEach(star => {
-                star.alpha += star.speed;
-                if (star.alpha > 1 || star.alpha < 0) star.speed = -star.speed;
-                ctx.fillStyle = `rgba(255, 215, 0, ${Math.abs(star.alpha)})`;
-                ctx.beginPath();
-                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-                ctx.fill();
-            });
-            requestAnimationFrame(animateStars);
-        }
-
-        window.addEventListener('resize', initCanvas);
-        initCanvas();
-        animateStars();
-
-        // Copy Account Number Helper
-        function copyAccountNumber() {
-            const accNum = document.getElementById('accNumText').innerText;
-            const tempInput = document.createElement('input');
-            tempInput.value = accNum;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            showStatus('Account Number (8113232008) copied to clipboard!', 'success');
-        }
-
-        // ==========================================
-        // SINGLE-USE OTP ENGINE & SUBSCRIBER LOGIC
-        // ==========================================
-        const isLocalDemoAuthEnabled =
-            new URLSearchParams(window.location.search).get('demoAuth') === '1' &&
-            ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname);
-
-        if (isLocalDemoAuthEnabled) {
-            document.getElementById('localDemoNotice').classList.remove('hidden');
-        }
-
-        function handleSubscriberSubmit(e) {
-            e.preventDefault();
-
-            const name = document.getElementById('subName').value.trim();
-            const enteredPass = document.getElementById('subPassword').value.trim();
-            const state = document.getElementById('subState').value.trim();
-            const county = document.getElementById('subCounty').value.trim();
-            const occupation = document.getElementById('subOccupation').value.trim();
-
-            if (!name || !enteredPass || !state || !county || !occupation) {
-                showStatus('Please complete all fields.', 'error');
-                return;
-            }
-
-            document.getElementById('subscriberForm').reset();
-            const statusEl = document.getElementById('statusAlert');
-            statusEl.innerText = '';
-            statusEl.classList.add('hidden');
-        }
-
-        function showStatus(msg, type) {
-            const statusEl = document.getElementById('statusAlert');
-            statusEl.innerText = msg;
-            statusEl.classList.remove('hidden', 'bg-emerald-950/80', 'text-emerald-300', 'border-emerald-500/50', 'bg-red-950/80', 'text-red-300', 'border-red-500/50');
-            
-            if (type === 'success') {
-                statusEl.classList.add('bg-emerald-950/80', 'text-emerald-300', 'border-emerald-500/50');
-            } else {
-                statusEl.classList.add('bg-red-950/80', 'text-red-300', 'border-red-500/50');
-            }
-            statusEl.classList.remove('hidden');
-
-            setTimeout(() => {
-                if (type === 'error') statusEl.classList.add('hidden');
-            }, 6000);
-        }
-
-        // ==========================================
-        // ADMIN PANEL & AUTHENTICATION LOGIC
-        // ==========================================
-        const ADMIN_USER = "ADINA C. JOSEPH";
-        const ADMIN_PASS = "Yiloa";
-
-        function openAdminModal() {
-            document.getElementById('adminModal').classList.remove('hidden');
-            checkAdminSession();
-        }
-
-        function closeAdminModal() {
-            document.getElementById('adminModal').classList.add('hidden');
-        }
-
-        function checkAdminSession() {
-            const isAuth = sessionStorage.getItem('hs_admin_auth') === 'true';
-            if (isAuth) {
-                document.getElementById('adminLoginView').classList.add('hidden');
-                document.getElementById('adminDashView').classList.remove('hidden');
-                refreshAdminOtpDisplay();
-            } else {
-                document.getElementById('adminLoginView').classList.remove('hidden');
-                document.getElementById('adminDashView').classList.add('hidden');
-            }
-        }
-
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            const user = document.getElementById('adminUser').value.trim();
-            const pass = document.getElementById('adminPass').value.trim();
-
-            if (user === ADMIN_USER && pass === ADMIN_PASS) {
-                sessionStorage.setItem('hs_admin_auth', 'true');
-                document.getElementById('adminLoginAlert').classList.add('hidden');
-                checkAdminSession();
-            } else {
-                document.getElementById('adminLoginAlert').classList.remove('hidden');
-            }
-        }
-
-        function adminLogout() {
-            sessionStorage.removeItem('hs_admin_auth');
-            checkAdminSession();
-        }
-
-        function dispatchOtp() {
-            const customInput = document.getElementById('customOtpInput').value.trim();
-            let newOtp = customInput;
-
-            if (!newOtp) {
-                // Generate random numeric OTP
-                newOtp = "HS-" + Math.floor(100000 + Math.random() * 900000);
-            }
-
-            localStorage.setItem('hs_active_otp', newOtp);
-            document.getElementById('customOtpInput').value = '';
-            showDashAlert(`Single-Use OTP "${newOtp}" dispatched successfully!`, true);
-            refreshAdminOtpDisplay();
-        }
-
-        function clearOtp() {
-            localStorage.removeItem('hs_active_otp');
-            showDashAlert('Active OTP has been revoked.', false);
-            refreshAdminOtpDisplay();
-        }
-
-        function refreshAdminOtpDisplay() {
-            const activeOtp = localStorage.getItem('hs_active_otp');
-            const displayEl = document.getElementById('activeOtpDisplay');
-            const badgeEl = document.getElementById('activeOtpStatusBadge');
-
-            if (activeOtp) {
-                displayEl.innerText = activeOtp;
-                badgeEl.innerText = "Active (Single Use Ready)";
-                badgeEl.className = "inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-950/90 text-emerald-300 border border-emerald-500/50";
-            } else {
-                displayEl.innerText = "NONE";
-                badgeEl.innerText = "Empty / Waiting";
-                badgeEl.className = "inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gray-800 text-gray-400 border border-gray-600";
-            }
-        }
-
-        function showDashAlert(msg, isSuccess) {
-            const alertEl = document.getElementById('adminDashAlert');
-            alertEl.innerText = msg;
-            alertEl.className = `mb-3 p-2.5 rounded-xl text-xs text-center border ${
-                isSuccess 
-                ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50' 
-                : 'bg-red-950/80 text-red-300 border-red-500/50'
-            }`;
-            alertEl.classList.remove('hidden');
-            setTimeout(() => alertEl.classList.add('hidden'), 4000);
-        }
-
-        // Real-time synchronization across browser tabs
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'hs_active_otp') {
-                refreshAdminOtpDisplay();
-            }
+          ctx.fillStyle = gradient;
+          ctx.beginPath();
+          ctx.arc(
+            nebula.x,
+            nebula.y,
+            nebula.radius,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
         });
-    </script>
-    <script>
-        (() => {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-                !('IntersectionObserver' in window)) return;
 
-            const targets = document.querySelectorAll(
-                'header, main > .text-left > *, main .glass-card, body > footer'
-            );
-            if (!targets.length) return;
+        stars.forEach((star) => {
+          if (animate) {
+            star.alpha += star.speed;
 
-            targets.forEach((target, index) => {
-                target.classList.add('hs-motion-item');
-                target.style.setProperty('--hs-motion-delay', `${Math.min(index * 90, 360)}ms`);
-            });
-            document.documentElement.classList.add('hs-motion-enabled');
+            if (star.alpha >= 1 || star.alpha <= 0.15) {
+              star.speed *= -1;
+            }
+          }
 
-            const observer = new IntersectionObserver((entries, currentObserver) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('hs-motion-visible');
-                        currentObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
+          ctx.fillStyle =
+            `rgba(255,255,255,${Math.max(0.15, star.alpha)})`;
 
-            targets.forEach((target) => observer.observe(target));
-        })();
-    </script>
-    <script src="loader.js" defer></script>
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (animate) {
+          animationId = requestAnimationFrame(() => {
+            drawCosmos(true);
+          });
+        }
+      }
+
+      function handleMotionPreference() {
+        if (animationId !== null) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+
+        drawCosmos(!reduceMotion.matches);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+
+      if (reduceMotion.addEventListener) {
+        reduceMotion.addEventListener("change", handleMotionPreference);
+      }
+
+      resizeCanvas();
+    })();
+
+    /* ==========================================
+       INFORMATION MODAL
+    ========================================== */
+    const modal = document.getElementById("customModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalClose = modal.querySelector(".modal-close-btn");
+
+    let previousFocus = null;
+
+    function showLightbox(title, description) {
+      previousFocus = document.activeElement;
+
+      modalTitle.textContent = title;
+      modalBody.textContent = description;
+
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+
+      if (previousFocus && typeof previousFocus.focus === "function") {
+        previousFocus.focus();
+      }
+    }
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("active")) {
+        closeModal();
+      }
+    });
+  </script>
+
+  
+
+  <script>
+    /* Visual entrance motion; no page copy or existing behaviour is changed. */
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
+
+      document.documentElement.classList.add("reveal-ready");
+      const targets = document.querySelectorAll(
+        ".top-strip, .hero-content, .hero-scripture-ticker, .subscribe-actions, .starburst-badge, .thumb-box, .author-badge"
+      );
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+
+      targets.forEach((element) => observer.observe(element));
+    })();
+
+
+
+
+  /* Heavenly Shares page loader */
+(() => {
+    const loader = document.getElementById("hsPageLoader");
+    if (!loader) return;
+
+    const minimumDisplayTime = 900;
+    const startedAt = Date.now();
+    let dismissed = false;
+
+    function hideLoader() {
+        if (dismissed) return;
+        dismissed = true;
+
+        const remaining = Math.max(0, minimumDisplayTime - (Date.now() - startedAt));
+        window.setTimeout(() => {
+            loader.classList.add("hs-loader-hidden");
+            loader.setAttribute("aria-hidden", "true");
+            window.setTimeout(() => loader.remove(), 850);
+        }, remaining);
+    }
+
+    if (document.readyState === "complete") {
+        hideLoader();
+    } else {
+        window.addEventListener("load", hideLoader, { once: true });
+    }
+
+    // Safety fallback for slow or blocked external resources.
+    window.setTimeout(hideLoader, 8500);
+})();
+
+
+
+
+
+
+  </script>
+
 </body>
 </html>

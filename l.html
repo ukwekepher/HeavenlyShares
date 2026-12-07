@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavenly Shares - Divine Economic Network</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            DEFAULT: '#ffd700',
+                            light: '#ffea75',
+                            dark: '#c7a500'
+                        },
+                        space: {
+                            dark: '#02040a',
+                            deep: '#070b19',
+                            card: 'rgba(13, 21, 45, 0.75)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        serif: ['Cinzel', 'serif']
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="floating-widgets.css">
+    <script src="floating-widgets.js" defer></script>
+
+   
+    
+    <style>
+        /* Base Page Styles */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #02040a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Cosmic Animated Background Canvas */
+        #spaceCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(ellipse at bottom, #0b1026 0%, #02040a 100%);
+        }
+
+        /* Floating Glow Orbs */
+        .nebula-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.22;
+            animation: drift 22s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, -45px) scale(1.15); }
+            100% { transform: translate(-40px, 45px) scale(0.9); }
+        }
+
+        /* Glassmorphism Styling */
+        .glass-card {
+            background: rgba(13, 21, 45, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            box-shadow: 0 10px 32px 0 rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 215, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 0 14px 40px rgba(255, 215, 0, 0.18), inset 0 0 25px rgba(255, 215, 0, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .gold-shine {
+            background: linear-gradient(135deg, #fff3a1 0%, #ffd700 50%, #c7a500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .disclaimer-diamond {
+            flex: 0 0 auto;
+            color: #f87171;
+            filter: drop-shadow(0 0 5px currentColor);
+            animation: diamond-pulse 1.8s ease-in-out infinite;
+        }
+
+        .recharge-link {
+            color: #f87171;
+            text-decoration: underline;
+            text-decoration-style: dotted;
+            text-underline-offset: 3px;
+        }
+
+        @keyframes diamond-pulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+            50% { transform: scale(1.18) rotate(45deg); opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .disclaimer-diamond {
+                animation: none;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #02040a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7a500;
+            border-radius: 4px;
+        }
+    </style>
+    <style id="hs-subscription-polish">
+        .hs-mini-button {
+            position: fixed !important;
+            left: auto !important;
+            right: max(14px, env(safe-area-inset-right, 0px)) !important;
+            top: auto !important;
+            bottom: max(18px, env(safe-area-inset-bottom, 0px)) !important;
+            z-index: 10001 !important;
+            box-sizing: border-box !important;
+            width: 154px !important;
+            max-width: calc(50vw - 26px) !important;
+            min-height: 34px !important;
+            padding: 7px 10px !important;
+            border: 1px solid rgba(255, 227, 155, .8) !important;
+            border-radius: 12px !important;
+            background: linear-gradient(135deg, #f1d27e, #d5a93f) !important;
+            color: #101725 !important;
+            font: 800 9px/1.25 'Plus Jakarta Sans', sans-serif !important;
+            letter-spacing: .3px !important;
+            white-space: normal !important;
+            text-align: center !important;
+            transform-origin: center bottom !important;
+            animation: hsWidgetButtonBuzz 2.2s ease-in-out infinite !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .32), 0 0 18px rgba(255, 215, 0, .26) !important;
+            transition: filter .22s ease, box-shadow .22s ease;
+        }
+        .hs-mini-button:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, .38), 0 0 24px rgba(255, 215, 0, .38) !important;
+        }
+        .hs-recharge-card {
+            right: max(14px, env(safe-area-inset-right, 0px)) !important;
+            left: auto !important;
+            bottom: max(18px, env(safe-area-inset-bottom, 0px)) !important;
+            z-index: 10002 !important;
+            box-sizing: border-box !important;
+            width: min(350px, calc(100vw - 28px)) !important;
+            max-width: calc(100vw - 28px) !important;
+            max-height: min(76dvh, 620px) !important;
+            overflow-y: auto !important;
+            padding: clamp(15px, 3vw, 22px) !important;
+            border: 1px solid rgba(255, 215, 0, .38) !important;
+            border-radius: 19px !important;
+            background: linear-gradient(145deg, rgba(14, 31, 52, .98), rgba(7, 20, 38, .98)) !important;
+            color: #fff !important;
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .48), 0 0 28px rgba(255, 215, 0, .14) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
+        .hs-recharge-card[hidden] { display: none !important; }
+        .hs-recharge-card .hs-card-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(255, 215, 0, .32);
+            border-radius: 50%;
+            background: rgba(255, 215, 0, .1);
+            color: #ffe28a;
+            font-weight: 800;
+        }
+        .hs-recharge-card .hs-card-label { color: #ffe28a; }
+        .hs-recharge-card h2 { color: #fff; }
+        .hs-recharge-card .hs-card-message,
+        .hs-recharge-card .hs-card-footer { font-size: 12px !important; line-height: 1.55 !important; }
+        .hs-recharge-card .hs-card-divider { border-color: rgba(255, 215, 0, .2); }
+        .hs-recharge-card .hs-contact-link,
+        .hs-recharge-card .hs-email-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box !important;
+            width: 100% !important;
+            min-height: 40px !important;
+            margin-top: 8px;
+            padding: 9px 11px !important;
+            border: 1px solid rgba(255, 215, 0, .28);
+            border-radius: 10px;
+            background: rgba(255, 215, 0, .08);
+            color: #ffe28a;
+            font-size: 11px !important;
+            overflow-wrap: anywhere;
+            transition: transform .22s ease, filter .22s ease, background .22s ease;
+        }
+        .hs-recharge-card .hs-contact-link:hover,
+        .hs-recharge-card .hs-email-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            background: rgba(255, 215, 0, .14);
+        }
+        .hs-recharge-card .hs-close-btn {
+            top: 6px !important;
+            right: 8px !important;
+            color: #ffe28a !important;
+        }
+        .hs-whatsapp-float { z-index: 10000 !important; }
+        .hs-recharge-card:not([hidden]) { animation: hsFloat 2.8s ease-in-out infinite; }
+
+        html.hs-motion-enabled .hs-motion-item {
+            opacity: 0;
+            transform: translate3d(0, 22px, 0);
+            filter: blur(2px);
+            transition: opacity 800ms cubic-bezier(.16, 1, .3, 1),
+                        transform 800ms cubic-bezier(.16, 1, .3, 1),
+                        filter 800ms cubic-bezier(.16, 1, .3, 1);
+            transition-delay: var(--hs-motion-delay, 0ms);
+        }
+        html.hs-motion-enabled .hs-motion-item.hs-motion-visible {
+            opacity: 1;
+            transform: none;
+            filter: none;
+        }
+        html.hs-motion-enabled .glass-card.hs-motion-item.hs-motion-visible:hover {
+            transform: translateY(-3px);
+        }
+        @media (max-width: 600px) {
+            .hs-mini-button {
+                right: max(10px, env(safe-area-inset-right, 0px)) !important;
+                width: 126px !important;
+                max-width: calc(50vw - 18px) !important;
+                min-height: 31px !important;
+                padding: 6px 8px !important;
+                font-size: 8px !important;
+                bottom: max(14px, env(safe-area-inset-bottom, 0px)) !important;
+            }
+            .hs-recharge-card {
+                right: max(12px, env(safe-area-inset-right, 0px)) !important;
+                width: min(320px, calc(100vw - 24px)) !important;
+                max-width: calc(100vw - 24px) !important;
+                max-height: 72dvh !important;
+                padding: 14px !important;
+            }
+            .hs-recharge-card .hs-card-message,
+            .hs-recharge-card .hs-card-footer { font-size: 11px !important; }
+            .hs-recharge-card .hs-contact-link,
+            .hs-recharge-card .hs-email-btn { min-height: 38px !important; font-size: 10px !important; }
+        }
+        @media (max-width: 360px) {
+            .hs-mini-button {
+                right: max(8px, env(safe-area-inset-right, 0px)) !important;
+                width: 112px !important;
+                max-width: calc(50vw - 14px) !important;
+                bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+                font-size: 7px !important;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hs-mini-button,
+            .hs-recharge-card:not([hidden]) { animation: none !important; }
+            html.hs-motion-enabled .hs-motion-item {
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="loader.css">
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 md:p-8 relative">
+
+    <!-- Heavenly Shares Menorah Page Loader -->
+    <div id="hsPageLoader" class="hs-page-loader" role="status" aria-live="polite" aria-label="Loading Heavenly Shares">
+        <div class="hs-loader-content">
+            <div class="hs-loader-image-wrap">
+                <img src="assets/menorah-loader.png" alt="Golden nine-candle menorah with the Star of David" class="hs-loader-image">
+            </div>
+            <p class="hs-loader-brand">HEAVENLY SHARES</p>
+            <p class="hs-loader-caption">Preparing your experience...</p>
+            <div class="hs-loader-progress" aria-hidden="true"><span></span></div>
+        </div>
+    </div>
+
+
+    <!-- Cosmic Background Canvas & Nebula Effects -->
+    <canvas id="spaceCanvas"></canvas>
+    <div class="nebula-orb bg-amber-500 w-[450px] h-[450px] top-[-10%] left-[10%]"></div>
+    <div class="nebula-orb bg-indigo-600 w-[550px] h-[550px] bottom-[10%] right-[-5%]" style="animation-delay: -6s;"></div>
+    <div class="nebula-orb bg-yellow-600 w-[350px] h-[350px] top-[40%] right-[30%]" style="animation-delay: -12s;"></div>
+
+    <!-- Navigation Header with Admin Trigger Button -->
+    <header class="w-full max-w-4xl mx-auto flex justify-between items-center z-10 mb-6 py-2">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-cloud-sun text-gold text-2xl"></i>
+            <span class="font-serif font-bold tracking-wider text-sm md:text-base text-yellow-100 uppercase">Heavenly Shares</span>
+        </div>
+        
+        <!-- Admin Access Button -->
+        <button onclick="openAdminModal()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yellow-500/10 hover:bg-yellow-500/20 text-gold border border-yellow-500/40 text-xs font-semibold tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(255,215,0,0.15)]">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Admin Portal</span>
+        </button>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-4xl mx-auto z-10 flex flex-col gap-8 my-auto py-2">
+
+        <!-- Hero Header -->
+        <div class="text-left space-y-3">
+            <div class="inline-flex items-center justify-center p-3 rounded-full bg-yellow-500/10 border border-yellow-500/30 mb-1 shadow-[0_0_20px_rgba(255,215,0,0.2)]">
+                <i class="fa-solid fa-crown text-3xl text-gold"></i>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-serif font-extrabold tracking-wide gold-shine uppercase">
+                Heavenly Shares
+            </h1>
+            
+              <div class="mt-6 pt-4 border-t border-yellow-500/10 flex items-center justify-between text-xs text-yellow-400/80">
+                <p class="text-left text-gray-300 text-sm md:text-base max-w-xl mx-0 font-light leading-relaxed">
+                Welcome to God's Rest-Heaven's unlimited economy, empowering  you to live
+                 a life free from economic hardship.
+            </p>
+                    <span><i class="fa-solid fa-bolt mr-1.5"></i> Hebrew 4:8-11</span>
+                  
+                </div>
+           
+
+        <!-- Sectional Glassmorphism Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Card 1: Unlimited Economy -->
+            <section class="glass-card rounded-2xl p-6 md:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 rounded-xl bg-yellow-500/20 text-gold border border-yellow-500/30">
+                            <i class="fa-solid fa-earth-americas text-lg"></i>
+                        </div>
+                        <h2 class="text-xl font-serif font-bold text-yellow-100">Heaven's Unlimited Economy</h2>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Heavenly Shares now on sale <a class="recharge-link" href="#account-activation">RECHARGE</a> is God's own network that ushers/HOTSPOT'S you into The Heaven's unlimited economy, enabling you to live a life free from hardship and crisis! This enables you to have the fulfillment you desire. <a class="recharge-link" href="#account-activation">RECHARGE</a> now and be part of the Heaven's Economy!
+                    </p>
+
+                     <div class="p-3 rounded-xl bg-black/40 border border-yellow-500/20 text-xs text-yellow-200/90 italic">
+                        "Immeditately you with a vaild HEavenly Shares recharge card , Heavenly Shares connects you Automatically, inrespective of your location in or outside the world  -Everywhere -Everytime!"
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-yellow-500/10 flex items-center justify-between text-xs text-yellow-400/80">
+                    <span><i class="fa-solid fa-bolt mr-1.5"></i> Heaven's Hot Spot</span>
+                    <span>Status: Active</span>
+                </div>
+            </section>
+
+            <!-- Card 2: Immediate Manifestation -->
+            <section class="glass-card rounded-2xl p-6 md:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 rounded-xl bg-amber-500/20 text-gold border border-yellow-500/30">
+                            <i class="fa-solid fa-seedling text-lg"></i>
+                        </div>
+                        <h2 class="text-xl font-serif font-bold text-yellow-100">Immediate Manifestation</h2>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Immediately you <a class="recharge-link" href="#account-activation">RECHARGE</a>, <strong class="text-gold font-semibold">don't expect any reply, just expect results!</strong> This Heavenly Shares works through direct  alignment across  divine economic structures, immidately you <a class="recharge-link" href="#account-activation">RECHARGE</a> with a valid password.
+                    </p>
+                    <div class="p-3 rounded-xl bg-black/40 border border-yellow-500/20 text-xs text-yellow-200/90 italic">
+                        "Expect Tangible Positive Results in Your Life when you<a class="recharge-link" href="#account-activation"> RECHARGE</a>."
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-yellow-500/10 flex items-center justify-between text-xs text-yellow-400/80">
+                    <span><i class="fa-solid fa-clock mr-1.5"></i> Direct Alignment</span>
+                    <span>Instant Effect</span>
+                </div>
+            </section>
+
+            <!-- Card 3: Disclaimer & Warning -->
+            <section class="glass-card rounded-2xl p-6 md:p-8 flex flex-col justify-between md:col-span-2">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 rounded-xl bg-red-500/20 text-red-300 border border-red-500/40">
+                            <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                        </div>
+                        <h2 class="text-xl font-serif font-bold text-red-400">DISCLAIMER/ WARNING</h2>
+                    </div>
+                    <ul class="space-y-3 text-gray-300 text-sm leading-relaxed">
+                        <li class="flex items-start gap-3">
+                            <svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
+<path d="m8 12 2.5 2.5L16 9"></path>
+</svg>
+<span>Heavenly shares <a class="recharge-link" href="#account-activation">RECHARGE</a> is free for all first-time users. Every first-timer is expected to <a class="recharge-link" href="#account-activation">RECHARGE</a> with one free heavenly shares (password); when you see that it is working, you can then buy and <a class="recharge-link" href="#account-activation">RECHARGE</a> as needed.</span>
+</li>
+<li class="flex items-start gap-3">
+<svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
+<path d="m8 12 2.5 2.5L16 9"></path>
+</svg>
+<span>Having read and understood how the Heavenly Shares works, Test with the free <a class="recharge-link" href="#account-activation">recharge</a> card/password first and continue only if it works for you.</span>
+</li>
+<li class="flex items-start gap-3">
+<svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
+<path d="m8 12 2.5 2.5L16 9"></path>
+</svg>
+<span>When you <a class="recharge-link" href="#account-activation">RECHARGE</a> with an INVAILD Heavenly Shares <a class="recharge-link" href="#account-activation">recharge</a> card/password, do not expect a response or notification,But there will be NO EFFECT/ NO RESULT; so be
+sure to get your Heavenly Shares Recharge card from the right source as indicated here in this page. </span>
+
+<li class="flex items-start gap-3">
+<svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
+<path d="m8 12 2.5 2.5L16 9"></path>
+</svg>
+<span>Each Heavenly Shares <a class="recharge-link" href="#account-activation">recharge</a> card/password is single-use. Reusing it will make it invalid and disconnect you from the system.</span>
+</li>
+<li class="flex items-start gap-3">
+<svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
+<path d="m8 12 2.5 2.5L16 9"></path>
+</svg>
+
+<span>When you  <a class="recharge-link" href="#account-activation">recharge</a> with a VALID Heavenly Shares recharge card don't expect any respones, just EXPECT the EFFECTS/RESULTS; A VAILD RECHARGE CONNECTS you into the Heaven's unlimited Economy
+and the effects/results is instantaneously from the moment you recharge till the next SEVEN (7) days.</span>
+</li>
+<li class="flex items-start gap-3">
+<svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"> 
+<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
+<path d="m8 12 2.5 2.5L16 9"></path>
+</svg>
+
+
+<span><a class="recharge-link" href="#account-activation">RECHARGE</a> every seven days interval to keep enjoying the full Heavenly Shares services; each valid <a class="recharge-link" href="#account-activation">recharge</a> lasts for seven days only.</span>
+</li>
+<li class="flex items-start gap-3">
+<svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+<path d="M12 2 22 12 12 22 2 12 12 2Z"></path>
+<path d="m8 12 2.5 2.5L16 9"></path>
+</svg>
+<span>You can <a class="recharge-link" href="#account-activation">recharge</a> using any device.</span>
+</li>
+</ul>
+</div>
+
+
+<div class="mt-6 pt-4 border-t border-red-500/20 flex items-center justify-between text-xs text-red-300">
+<span><i class="fa-solid fa-shield-halved mr-1.5"></i></span>
+<span></span>
+</div>
+</section>
+
+        </div>
+
+        <!-- Subscriber Payment & Activation Section -->
+        <section id="account-activation" class="glass-card rounded-2xl p-6 md:p-8 border-2 border-yellow-500/50 shadow-[0_0_30px_rgba(255,215,0,0.15)] relative scroll-mt-4">
+            
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-yellow-500/20">
+                <div class="p-3 rounded-xl bg-yellow-500/20 text-gold border border-yellow-500/40">
+                    <i class="fa-solid fa-key text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-serif font-bold text-yellow-100">Account Activation & Password Entry</h2>
+                    <p class="text-xs text-yellow-400/80">Follow the instructions below to receive your one time password (OTP) so you can <a class="recharge-link" href="#account-activation">RECHARGE</a></p>
+                </div>
+            </div>
+
+                          
+        
+                <div class="flex items-start gap-1 pt-1">
+                    <span class="flex items-center justify-center bg-yellow-500 text-black font-bold rounded-full w-6 h-6 text-xs flex-shrink-0 mt-0.5">1</span>
+                    <p class="block flex-1 min-w-0 text-left text-xs text-gray-300">
+                      If you have gotten the HEAVENLY SHARES Valid Password,
+                      type your Full Name and type the Password below then Press Ok.
+
+                    </p>
+                </div>
+
+                <div class="flex items-start gap-2">
+                    <span class="flex items-center justify-center bg-yellow-500 text-black font-bold rounded-full w-6 h-6 text-xs flex-shrink-0 mt-0.5">2</span>
+                    <p class="block flex-1 min-w-0 text-left text-xs text-gray-300">
+                     Ensure to resubscribe within every seven days interval,so as to keep enjoying 
+                     the full Heavenly Shares Service. 
+                    </p>
+                </div>
+
+
+
+                <div class="flex items-start gap-3">
+                    <span class="flex items-center justify-center bg-yellow-500 text-black font-bold rounded-full w-6 h-6 text-xs flex-shrink-0 mt-0.5">3</span>
+                    <p class="block flex-1 min-w-0 text-left text-xs text-gray-300">
+                     And You'll be Automatically Connected to Enjoy the Full Heavenly Shares services as already indicated.
+                     Thus -Enjoying The Fulfilled Life You Deserve!
+                     Stay Connected!    
+                     You can Read the instructions on the HEAVENLY SHARES Recharge card for More information
+
+                    </p>
+                </div>
+            </div>
+
+            <!-- Subscriber Validation Form -->
+            <form id="subscriberForm" onsubmit="handleSubscriberSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="subName" class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-user text-gold mr-1.5"></i> Full Name
+                        </label>
+                        <input type="text" id="subName" required placeholder="Enter your full name" 
+                            class="w-full px-4 py-3 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all">
+                    </div>
+
+                    <div>
+                        <label for="subPassword" class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-lock text-gold mr-1.5"></i> Password / OTP
+                        </label>
+                        <input type="text" id="subPassword" required placeholder="Enter active OTP password" 
+                            class="w-full px-4 py-3 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all font-mono">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label for="subState" class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-2">State</label>
+                        <input type="text" id="subState" required placeholder="Enter your state"
+                            class="w-full px-4 py-3 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all">
+                    </div>
+                    <div>
+                        <label for="subCounty" class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-2">County</label>
+                        <input type="text" id="subCounty" required placeholder="Enter your county"
+                            class="w-full px-4 py-3 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all">
+                    </div>
+                    <div>
+                        <label for="subOccupation" class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-2">Occupation</label>
+                        <input type="text" id="subOccupation" required placeholder="Enter your occupation"
+                            class="w-full px-4 py-3 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-yellow-500 via-amber-500 to-yellow-600 hover:from-yellow-400 hover:to-amber-500 text-black font-bold text-sm uppercase tracking-wider shadow-[0_0_20px_rgba(255,215,0,0.3)] transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-key"></i> RECHARGE
+                </button>
+            </form>
+
+
+            <p id="localDemoNotice" class="hidden mt-3 text-center text-xs text-amber-300">
+                Local demo mode: sign-in is simulated only; no subscription is activated.
+            </p>
+
+            <!-- Status Alert Box -->
+            <div id="statusAlert" class="hidden mt-4 p-4 rounded-xl text-center text-sm font-semibold borde
+            
+            <div class="mt-8 pt-4 border-t border-yellow-500/10 flex justify-between items-center text-xs text-gray-500">
+                <span>Heavenly Shares Secured Engine</span>
+                <a href="index002.html" class="text-yellow-400/80 hover:text-yellow-300 transition-colors">Home page</a>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="w-full max-w-4xl mx-auto flex justify-center pt-4 z-10">
+        <a href="index.html" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 text-black font-bold text-sm uppercase tracking-wider shadow-lg transition-all">
+            Home
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-4xl mx-auto text-left text-xs text-gray-500 pt-8 pb-4 z-10">
+        <p>&copy; Heavenly Shares Divine Network. All celestial rights reserved.</p>
+    </footer>
+
+    <!-- Recharge card trigger -->
+    <button
+        type="button"
+        id="hsMiniButton"
+        class="hs-mini-button hs-visible hs-mini-button-buzz"
+        aria-expanded="false"
+        aria-controls="hsRechargeCard"
+    >
+     GET HEAVENLY SHARES RECHARGE CARD
+    </button>
+
+    <!-- Heavenly Shares Recharge Card -->
+    <div class="hs-recharge-card" id="hsRechargeCard" role="region" aria-label="Heavenly Shares Recharge Card information" hidden>
+        <button class="hs-close-btn" id="hsCloseCard" type="button" aria-label="Close recharge card">&times;</button>
+        <div class="hs-card-icon" aria-hidden="true">GET</div>
+        <p class="hs-card-label">HEAVENLY SHARES</p>
+        <h2>Recharge Card</h2>
+        <p class="hs-card-message">
+            To obtain this Heavenly Shares Recharge Card, contact an authorized
+            Heavenly Shares Representative for information about the recharge card,
+            current price, and further enquiries.
+        </p>
+        <div class="hs-card-divider"></div>
+        <p class="hs-contact-heading">Contact an Authorized Representative</p>
+        <a class="hs-contact-link" href="tel:+2348168496944"><span aria-hidden="true">GET</span> Call +234 816 849 6944</a>
+        <a class="hs-contact-link" href="tel:+2348073140488"><span aria-hidden="true">GET</span> Call +234 807 314 0488</a>
+        <a class="hs-email-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=adinacjoseph@gmail.com&su=Heavenly%20Shares%20Recharge%20Card%20Enquiry&body=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Heavenly%20Shares%20Recharge%20Card%2C%20its%20current%20price%2C%20and%20how%20to%20obtain%20it."
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  ✉ adinacjoseph@gmail.com
+</a>
+        <p class="hs-card-footer">Get informed. Contact an authorized representative.</p>
+    </div>
+
+    <!-- Floating WhatsApp Action Button -->
+    <a
+        href="https://wa.me/2348147376573?text=Hello%2C%20I%20need%20the%20Heavenly%20Shares%20password%20so%20I%20can%20subscribe."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hs-whatsapp-float"
+        title="Chat with Heavenly Shares on WhatsApp"
+        aria-label="Chat with Heavenly Shares on WhatsApp"
+    >
+        <svg class="hs-whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M16 3.5a12 12 0 0 0-10.2 18.3L4.2 28l6.4-1.7A12 12 0 1 0 16 3.5Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+            <path d="M11.4 9.7c-.4-.5-.8-.5-1.2-.5h-.9c-.4 0-.9.2-1.2.6-.4.4-1.5 1.5-1.5 3.6s1.5 4.2 1.7 4.5c.2.3 3 4.8 7.4 6.5 3.7 1.4 4.4 1.1 5.2 1 .8-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.9-.5-.5-.2-2.4-1.2-2.8-1.3-.4-.1-.7-.2-1 .3-.3.5-1.1 1.3-1.3 1.5-.2.3-.5.3-1 .1-.5-.2-1.9-.7-3.5-2.1-1.3-1.1-2.1-2.6-2.4-3.1-.3-.5 0-.7.2-.9.2-.2.5-.6.7-.8.2-.3.1-.6 0-.8-.1-.2-1-2.4-1.4-3.3Z" fill="currentColor"/>
+        </svg>
+    </a>
+
+
+    <!-- ADMIN MODAL PORTAL (Protected by Credentials) -->
+    <div id="adminModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden transition-opacity duration-300">
+        
+        <div class="w-full max-w-md bg-space-deep border-2 border-yellow-500/50 rounded-2xl p-6 md:p-8 shadow-[0_0_50px_rgba(255,215,0,0.2)] relative">
+            
+            <!-- Close Modal Button -->
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <!-- ADMIN LOGIN VIEW -->
+            <div id="adminLoginView">
+                <div class="text-center mb-6">
+                    <div class="inline-flex p-3 rounded-full bg-yellow-500/10 text-gold mb-2 border border-yellow-500/30">
+                        <i class="fa-solid fa-shield-halved text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-yellow-100">Admin Authentication</h3>
+                    <p class="text-xs text-gray-400 mt-1">Enter credentials to manage Heavenly Shares OTPs</p>
+                </div>
+
+                <div id="adminLoginAlert" class="hidden mb-4 p-3 rounded-xl bg-red-950/80 border border-red-500/50 text-red-300 text-xs text-center">
+                    Invalid username or password. Access denied.
+                </div>
+
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-1">Username</label>
+                        <input type="text" id="adminUser" required placeholder="Enter Admin Username" 
+                            class="w-full px-4 py-2.5 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-1">Password</label>
+                        <input type="password" id="adminPass" required placeholder="Enter Admin Password" 
+                            class="w-full px-4 py-2.5 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400">
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 text-black font-bold text-xs uppercase tracking-wider shadow-lg transition-all">
+                        Authenticate
+                    </button>
+                </form>
+            </div>
+
+            <!-- ADMIN DASHBOARD PANEL VIEW -->
+            <div id="adminDashView" class="hidden">
+                <div class="text-center mb-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-yellow-500/20 text-gold border border-yellow-500/40 text-[10px] font-bold tracking-widest uppercase">
+                        LOGGED IN: ADINA C. JOSEPH
+                    </span>
+                    <h3 class="text-xl font-serif font-bold text-yellow-100 mt-2">OTP Dispatch Controller</h3>
+                </div>
+
+                <div id="adminDashAlert" class="hidden mb-3 p-2.5 rounded-xl text-xs text-center border"></div>
+
+                <!-- Custom OTP Input -->
+                <div class="mb-4">
+                    <label class="block text-xs font-semibold text-yellow-200 uppercase tracking-wider mb-1">Custom OTP (Optional)</label>
+                    <input type="text" id="customOtpInput" placeholder="e.g., DIVINE-777 (or leave blank for random)" 
+                        class="w-full px-4 py-2.5 rounded-xl bg-black/70 border border-yellow-500/30 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-yellow-400 font-mono">
+                </div>
+
+                <!-- Dispatch & Clear Action Buttons -->
+                <div class="grid grid-cols-1 gap-2 mb-6">
+                    <button onclick="dispatchOtp()" class="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 text-black font-bold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Dispatch Single-Use OTP
+                    </button>
+                    <button onclick="clearOtp()" class="w-full py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 border border-gray-600 font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-trash-can"></i> Revoke Current OTP
+                    </button>
+                </div>
+
+                <!-- Active OTP Real-time Status Card -->
+                <div class="p-4 rounded-xl bg-black/80 border-2 border-dashed border-yellow-500/40 text-center">
+                    <span class="text-[10px] text-gray-400 uppercase tracking-wider block">Active Single-Use OTP State</span>
+                    <div id="activeOtpDisplay" class="text-2xl font-mono font-extrabold text-gold my-1 tracking-widest">NONE</div>
+                    <span id="activeOtpStatusBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gray-800 text-gray-400 border border-gray-600">
+                        Empty / Waiting
+                    </span>
+                </div>
+
+                <!-- Logout Button -->
+                <button onclick="adminLogout()" class="w-full mt-4 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/80 text-red-300 border border-red-500/30 text-xs font-semibold transition-all">
+                    Logout Admin
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- JavaScript Cosmic Renderer & Single-Use OTP Engine -->
+    <script>
+        // Space Canvas Stars Generator
+        const canvas = document.getElementById('spaceCanvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            stars = [];
+            for (let i = 0; i < 90; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.02 + 0.005
+                });
+            }
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(star => {
+                star.alpha += star.speed;
+                if (star.alpha > 1 || star.alpha < 0) star.speed = -star.speed;
+                ctx.fillStyle = `rgba(255, 215, 0, ${Math.abs(star.alpha)})`;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animateStars);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        animateStars();
+
+        // Copy Account Number Helper
+        function copyAccountNumber() {
+            const accNum = document.getElementById('accNumText').innerText;
+            const tempInput = document.createElement('input');
+            tempInput.value = accNum;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showStatus('Account Number (8113232008) copied to clipboard!', 'success');
+        }
+
+        // ==========================================
+        // SINGLE-USE OTP ENGINE & SUBSCRIBER LOGIC
+        // ==========================================
+        const isLocalDemoAuthEnabled =
+            new URLSearchParams(window.location.search).get('demoAuth') === '1' &&
+            ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname);
+
+        if (isLocalDemoAuthEnabled) {
+            document.getElementById('localDemoNotice').classList.remove('hidden');
+        }
+
+        function handleSubscriberSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('subName').value.trim();
+            const enteredPass = document.getElementById('subPassword').value.trim();
+            const state = document.getElementById('subState').value.trim();
+            const county = document.getElementById('subCounty').value.trim();
+            const occupation = document.getElementById('subOccupation').value.trim();
+
+            if (!name || !enteredPass || !state || !county || !occupation) {
+                showStatus('Please complete all fields.', 'error');
+                return;
+            }
+
+            document.getElementById('subscriberForm').reset();
+            const statusEl = document.getElementById('statusAlert');
+            statusEl.innerText = '';
+            statusEl.classList.add('hidden');
+        }
+
+        function showStatus(msg, type) {
+            const statusEl = document.getElementById('statusAlert');
+            statusEl.innerText = msg;
+            statusEl.classList.remove('hidden', 'bg-emerald-950/80', 'text-emerald-300', 'border-emerald-500/50', 'bg-red-950/80', 'text-red-300', 'border-red-500/50');
+            
+            if (type === 'success') {
+                statusEl.classList.add('bg-emerald-950/80', 'text-emerald-300', 'border-emerald-500/50');
+            } else {
+                statusEl.classList.add('bg-red-950/80', 'text-red-300', 'border-red-500/50');
+            }
+            statusEl.classList.remove('hidden');
+
+            setTimeout(() => {
+                if (type === 'error') statusEl.classList.add('hidden');
+            }, 6000);
+        }
+
+        // ==========================================
+        // ADMIN PANEL & AUTHENTICATION LOGIC
+        // ==========================================
+        const ADMIN_USER = "ADINA C. JOSEPH";
+        const ADMIN_PASS = "Yiloa";
+
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.remove('hidden');
+            checkAdminSession();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+        }
+
+        function checkAdminSession() {
+            const isAuth = sessionStorage.getItem('hs_admin_auth') === 'true';
+            if (isAuth) {
+                document.getElementById('adminLoginView').classList.add('hidden');
+                document.getElementById('adminDashView').classList.remove('hidden');
+                refreshAdminOtpDisplay();
+            } else {
+                document.getElementById('adminLoginView').classList.remove('hidden');
+                document.getElementById('adminDashView').classList.add('hidden');
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUser').value.trim();
+            const pass = document.getElementById('adminPass').value.trim();
+
+            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                sessionStorage.setItem('hs_admin_auth', 'true');
+                document.getElementById('adminLoginAlert').classList.add('hidden');
+                checkAdminSession();
+            } else {
+                document.getElementById('adminLoginAlert').classList.remove('hidden');
+            }
+        }
+
+        function adminLogout() {
+            sessionStorage.removeItem('hs_admin_auth');
+            checkAdminSession();
+        }
+
+        function dispatchOtp() {
+            const customInput = document.getElementById('customOtpInput').value.trim();
+            let newOtp = customInput;
+
+            if (!newOtp) {
+                // Generate random numeric OTP
+                newOtp = "HS-" + Math.floor(100000 + Math.random() * 900000);
+            }
+
+            localStorage.setItem('hs_active_otp', newOtp);
+            document.getElementById('customOtpInput').value = '';
+            showDashAlert(`Single-Use OTP "${newOtp}" dispatched successfully!`, true);
+            refreshAdminOtpDisplay();
+        }
+
+        function clearOtp() {
+            localStorage.removeItem('hs_active_otp');
+            showDashAlert('Active OTP has been revoked.', false);
+            refreshAdminOtpDisplay();
+        }
+
+        function refreshAdminOtpDisplay() {
+            const activeOtp = localStorage.getItem('hs_active_otp');
+            const displayEl = document.getElementById('activeOtpDisplay');
+            const badgeEl = document.getElementById('activeOtpStatusBadge');
+
+            if (activeOtp) {
+                displayEl.innerText = activeOtp;
+                badgeEl.innerText = "Active (Single Use Ready)";
+                badgeEl.className = "inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-950/90 text-emerald-300 border border-emerald-500/50";
+            } else {
+                displayEl.innerText = "NONE";
+                badgeEl.innerText = "Empty / Waiting";
+                badgeEl.className = "inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gray-800 text-gray-400 border border-gray-600";
+            }
+        }
+
+        function showDashAlert(msg, isSuccess) {
+            const alertEl = document.getElementById('adminDashAlert');
+            alertEl.innerText = msg;
+            alertEl.className = `mb-3 p-2.5 rounded-xl text-xs text-center border ${
+                isSuccess 
+                ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50' 
+                : 'bg-red-950/80 text-red-300 border-red-500/50'
+            }`;
+            alertEl.classList.remove('hidden');
+            setTimeout(() => alertEl.classList.add('hidden'), 4000);
+        }
+
+        // Real-time synchronization across browser tabs
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'hs_active_otp') {
+                refreshAdminOtpDisplay();
+            }
+        });
+    </script>
+    <script>
+        (() => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+                !('IntersectionObserver' in window)) return;
+
+            const targets = document.querySelectorAll(
+                'header, main > .text-left > *, main .glass-card, body > footer'
+            );
+            if (!targets.length) return;
+
+            targets.forEach((target, index) => {
+                target.classList.add('hs-motion-item');
+                target.style.setProperty('--hs-motion-delay', `${Math.min(index * 90, 360)}ms`);
+            });
+            document.documentElement.classList.add('hs-motion-enabled');
+
+            const observer = new IntersectionObserver((entries, currentObserver) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('hs-motion-visible');
+                        currentObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
+
+            targets.forEach((target) => observer.observe(target));
+        })();
+    </script>
+    <script src="loader.js" defer></script>
+</body>
+</html>
