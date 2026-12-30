@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,14 +24,16 @@
   <meta property="og:site_name" content="Heavenly Shares">
   <meta property="og:title" content="Heavenly Shares | A Ministry of Grace, Abundance & Divine Blessings">
   <meta property="og:description" content="A faith-based devotional space for spiritual reflection, Unlimited Abundance, Rechargeable Blessings, divine protection, and the Gift of Grace by Adina Chisom Joseph.">
-  <meta property="og:image" content="https://heavenlyshares.name.ng/datas/coins.jpg">
+  <meta property="og:image" content="https://heavenlyshares.name.ng/datas/logo.png">
+  <meta property="og:image:alt" content="Official Heavenly Shares logo">
 
   <!-- TWITTER / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://heavenlyshares.name.ng/">
   <meta name="twitter:title" content="Heavenly Shares | A Ministry of Grace, Abundance & Divine Blessings">
   <meta name="twitter:description" content="A faith-based devotional space for spiritual reflection, Unlimited Abundance, Rechargeable Blessings, divine protection, and the Gift of Grace by Adina Chisom Joseph.">
-  <meta name="twitter:image" content="https://heavenlyshares.name.ng/datas/coins.jpg">
+  <meta name="twitter:image" content="https://heavenlyshares.name.ng/datas/logo.png">
+  <meta name="twitter:image:alt" content="Official Heavenly Shares logo">
 
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <style>
@@ -1409,6 +1410,171 @@ h1.title-main {
 
 
 
+
+
+/* =========================================================
+   HEAVENLY SHARES — RESPONSIVE LOCATION / GOOGLE MAP SECTION
+========================================================= */
+.hs-location-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 960px;
+  margin: clamp(38px, 6vw, 72px) auto 10px;
+  padding: clamp(18px, 3.5vw, 34px);
+  border: 1px solid rgba(249, 215, 122, .28);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(116, 91, 190, .16), transparent 60%),
+    linear-gradient(145deg, rgba(15, 24, 58, .86), rgba(5, 10, 29, .94));
+  box-shadow: 0 18px 55px rgba(0,0,0,.28),
+              inset 0 1px 0 rgba(255,255,255,.07);
+  scroll-margin-top: 24px;
+}
+.hs-location-heading {
+  max-width: 650px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+.hs-location-eyebrow {
+  display: inline-block;
+  color: var(--cyan);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.hs-location-heading h2 {
+  margin: 9px 0 10px;
+  color: var(--gold-bright);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1.15;
+  text-shadow: 0 0 25px rgba(249,215,122,.16);
+}
+.hs-location-heading p {
+  color: #dce6ff;
+  font-size: clamp(.8rem, 1.8vw, .93rem);
+  line-height: 1.75;
+}
+.hs-location-card {
+  overflow: hidden;
+  border: 1px solid rgba(249,215,122,.25);
+  border-radius: 20px;
+  background: rgba(4, 10, 28, .72);
+}
+.hs-location-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(16px, 3vw, 24px);
+}
+.hs-location-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+}
+.hs-location-icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(249,215,122,.35);
+  border-radius: 13px;
+  background: rgba(249,215,122,.09);
+  font-size: 20px;
+}
+.hs-location-address h3 {
+  margin: 0 0 7px;
+  color: var(--gold-bright);
+  font-size: clamp(.95rem, 2vw, 1.08rem);
+}
+.hs-location-address p {
+  color: #dce6ff;
+  font-size: .82rem;
+  line-height: 1.7;
+}
+.hs-directions-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 17px;
+  border: 1px solid rgba(255,240,176,.8);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff0b0, #dca83c);
+  color: #11142c;
+  font-size: .74rem;
+  font-weight: 900;
+  letter-spacing: .35px;
+  text-decoration: none;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.hs-directions-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(249,215,122,.2);
+}
+.hs-map-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(270px, 42vw, 430px);
+  overflow: hidden;
+  border-top: 1px solid rgba(249,215,122,.2);
+  background: #101a30;
+}
+.hs-map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 270px;
+  border: 0;
+  filter: saturate(.88) contrast(1.02);
+}
+.hs-location-note {
+  padding: 11px 16px;
+  color: rgba(220,230,255,.68);
+  font-size: .68rem;
+  line-height: 1.6;
+  text-align: center;
+  border-top: 1px solid rgba(249,215,122,.12);
+}
+@media (max-width: 640px) {
+  .hs-location-section {
+    margin-top: 38px;
+    padding: 16px 11px;
+    border-radius: 20px;
+  }
+  .hs-location-heading { margin-bottom: 18px; }
+  .hs-location-info {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 15px;
+    padding: 16px 13px;
+  }
+  .hs-location-address { gap: 10px; }
+  .hs-location-address p { font-size: .76rem; }
+  .hs-directions-btn { width: 100%; box-sizing: border-box; }
+  .hs-map-frame { height: 310px; }
+  .hs-map-frame iframe { min-height: 310px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-directions-btn { transition: none; }
+}
+
+
+.hs-location-shortcut {
+  border-color: rgba(249,215,122,.55);
+  background: linear-gradient(135deg, rgba(40,43,83,.96), rgba(13,25,52,.96));
+  color: var(--gold-bright);
+}
+.hs-location-shortcut:hover {
+  background: linear-gradient(135deg, #27345d, #101c3a);
+}
+
 </style>
   <link rel="stylesheet" href="floating-widgets.css">
   <link rel="stylesheet" href="scripture-ticker.css">
@@ -1494,6 +1660,9 @@ h1.title-main {
       <a class="subscribe-btn" href="subscription.html">
         Recharge
       </a>
+      <a class="subscribe-btn hs-location-shortcut" href="#location">
+        Visit Our Location
+      </a>
     </nav>
 
     <section class="footer-section" aria-label="Heavenly Shares highlights">
@@ -1571,6 +1740,61 @@ h1.title-main {
         <a class="author-badge" href="founder.html" aria-label="Visit Adina Chisom Joseph founder profile">ADINA CHISOM JOSEPH</a>
       </div>
 
+    </section>
+
+    <!-- HEAVENLY SHARES LOCATION -->
+    <section class="hs-location-section" id="location" aria-labelledby="hs-location-title">
+      <div class="hs-location-heading">
+        <span class="hs-location-eyebrow">OUR LOCATION</span>
+        <h2 id="hs-location-title">Visit Heavenly Shares</h2>
+        <p>
+          We look forward to welcoming you. Find Heavenly Shares Complex
+          on the map and get directions to our location.
+        </p>
+      </div>
+
+      <div class="hs-location-card">
+        <div class="hs-location-info">
+          <div class="hs-location-address">
+            <span class="hs-location-icon" aria-hidden="true">📍</span>
+            <div>
+              <h3>Heavenly Shares Complex</h3>
+              <p>
+                beside Dunamis Church <br>
+                Price Okoli Street, Igbollo, Enugu-Agidi,<br>
+                Awka, Anambra State, Nigeria.
+              </p>
+            </div>
+          </div>
+
+          <a
+            class="hs-directions-btn"
+            href="https://www.google.com/maps/dir/?api=1&amp;destination=6.225946852483608%2C7.016725915475614"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Directions <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="hs-map-frame">
+          <iframe
+            src="https://www.google.com/maps?q=6.225946852483608,7.016725915475614&amp;z=17&amp;output=embed"
+            title="Google Maps location for Heavenly Shares, Enugu-Agidi, Awka"
+            width="100%"
+            height="450"
+            style="border:0; border-radius:12px;"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+        </div>
+
+        <p class="hs-location-note">
+          If the map does not identify the exact building, use Get Directions
+          to open the address search in Google Maps.
+        </p>
+      </div>
     </section>
   </main>
 
