@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heavenly Shares - Divine Economic Network</title>
+    <title>Heavenly Shares - Divine  Network</title>
+    <link rel="icon" type="image/png" href="datas/logo.png">
+    <link rel="apple-touch-icon" href="datas/logo.png">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -299,6 +301,97 @@
         }
     </style>
 
+    <style id="hs-official-brand">
+        .subscription-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff5c4;
+        }
+        .subscription-brand-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(232, 196, 106, 0.28));
+            transition: transform 0.3s ease;
+        }
+        .subscription-brand:hover .subscription-brand-logo {
+            transform: scale(1.06);
+        }
+        .subscription-brand-name {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.12;
+        }
+        .subscription-brand-name small {
+            margin-top: 4px;
+            color: #e8c46a;
+            font-size: 7px;
+            letter-spacing: 0.16em;
+        }
+        @media (max-width: 420px) {
+            .subscription-brand {
+                gap: 7px;
+            }
+            .subscription-brand-logo {
+                width: 40px;
+                height: 40px;
+            }
+            .subscription-brand-name small {
+                font-size: 6px;
+            }
+        }
+    </style>
+
+    <style id="hs-footer-disclaimer">
+        .site-footnote {
+            border-top: 1px solid rgba(232, 196, 106, 0.12);
+            background: linear-gradient(180deg, rgba(232, 196, 106, 0.025), rgba(5, 15, 29, 0.96));
+            padding: 18px 16px 20px;
+            text-align: center;
+        }
+        .site-footnote-inner {
+            width: min(1160px, 100%);
+            margin-inline: auto;
+            color: #9aa8ba;
+            font-size: 9px;
+            line-height: 1.75;
+        }
+        .site-footnote-inner p {
+            margin: 0;
+        }
+        .site-footnote-inner p + p {
+            margin-top: 8px;
+        }
+        .site-footnote-inner strong {
+            color: #e8c46a;
+            font-weight: 700;
+        }
+        .site-footnote-inner em {
+            color: #f5edd7;
+            font-style: normal;
+            font-weight: 700;
+        }
+        .site-footnote-inner a {
+            color: #cbd5e3;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .site-footnote-inner a:hover,
+        .site-footnote-inner a:focus-visible {
+            color: #e8c46a;
+        }
+        @media (max-width: 420px) {
+            .site-footnote {
+                padding: 16px 13px 18px;
+            }
+            .site-footnote-inner {
+                font-size: 8px;
+                line-height: 1.65;
+            }
+        }
+    </style>
+
     <style id="hs-responsive-interface-fix">
         /* General interface refinement */
         *, *::before, *::after { box-sizing: border-box; }
@@ -379,7 +472,7 @@
             #account-activation .grid { gap: 12px !important; }
             footer { padding-bottom: 90px !important; }
 
-            /* Keep the recharge card clearly visible above the floating controls */
+            /* Keep the Rechargeable Power clearly visible above the floating controls */
             .hs-mini-button {
                 right: auto !important;
                 left: max(12px, env(safe-area-inset-left, 0px)) !important;
@@ -437,18 +530,21 @@
     <div class="nebula-orb bg-indigo-600 w-[550px] h-[550px] bottom-[10%] right-[-5%]" style="animation-delay: -6s;"></div>
     <div class="nebula-orb bg-yellow-600 w-[350px] h-[350px] top-[40%] right-[30%]" style="animation-delay: -12s;"></div>
 
-    <!-- Navigation Header with Admin Trigger Button -->
+    <!-- Navigation Header -->
     <header class="w-full max-w-4xl mx-auto flex justify-between items-center z-10 mb-6 py-2">
-        <div class="flex items-center gap-2">
-            <i class="fa-solid fa-cloud-sun text-gold text-2xl"></i>
-            <span class="font-serif font-bold tracking-wider text-sm md:text-base text-yellow-100 uppercase">Heavenly Shares</span>
-        </div>
-        
-        <!-- Admin Access Button -->
-        <button onclick="openAdminModal()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yellow-500/10 hover:bg-yellow-500/20 text-gold border border-yellow-500/40 text-xs font-semibold tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(255,215,0,0.15)]">
-            <i class="fa-solid fa-user-shield"></i>
-            <span>Admin Portal</span>
-        </button>
+        <a href="founder.html" class="subscription-brand" aria-label="Visit the Heavenly Shares founder page">
+            <img
+                src="datas/logo.png"
+                alt="Heavenly Shares official logo"
+                class="subscription-brand-logo"
+                width="48"
+                height="48"
+            >
+            <span class="subscription-brand-name font-serif font-bold tracking-wider text-sm md:text-base uppercase">
+                Heavenly Shares
+                <small>THE FREQUENCY BAND</small>
+            </span>
+        </a>
     </header>
 
     <!-- Main Content Container -->
@@ -465,7 +561,7 @@
             
               <div class="mt-6 pt-4 border-t border-yellow-500/10 flex items-center justify-between text-xs text-yellow-400/80">
                 <p class="text-left text-gray-300 text-sm md:text-base max-w-xl mx-0 font-light leading-relaxed">
-                Welcome to God's Rest-Heaven's unlimited economy, empowering  you to live
+                Welcome to God's Rest-Heaven's God-supplied empowering  you to live
                  a life free from economic hardship.
             </p>
                     <span><i class="fa-solid fa-bolt mr-1.5"></i> Hebrew 4:8-11</span>
@@ -486,11 +582,11 @@
                         <h2 class="text-xl font-serif font-bold text-yellow-100">Heaven's Unlimited Economy</h2>
                     </div>
                     <p class="text-gray-300 text-sm leading-relaxed">
-                        Heavenly Shares now on sale <a class="recharge-link" href="#account-activation">RECHARGE</a> is God's own network that ushers/HOTSPOT'S you into The Heaven's unlimited economy, enabling you to live a life free from hardship and crisis! This enables you to have the fulfillment you desire. <a class="recharge-link" href="#account-activation">RECHARGE</a> now and be part of the Heaven's Economy!
+                        Heavenly Shares now on sale <a class="recharge-link" href="#account-activation">RECHARGE</a> is God's own network that ushers/HOTSPOT'S you into The Heaven's God-supplied enabling you to live a life free from hardship and crisis! This enables you to have the fulfillment you desire. <a class="recharge-link" href="#account-activation">RECHARGE</a> now and be part of the Heaven's Economy!
                     </p>
 
                      <div class="p-3 rounded-xl bg-black/40 border border-yellow-500/20 text-xs text-yellow-200/90 italic">
-                        "Immeditately you with a vaild HEavenly Shares recharge card , Heavenly Shares connects you Automatically, inrespective of your location in or outside the world  -Everywhere -Everytime!"
+                        "Immeditately you with a vaild HEavenly Shares Rechargeable Power , Heavenly Shares connects you Automatically, inrespective of your location in or outside the world  -Everywhere -Everytime!"
                     </div>
                 </div>
                 <div class="mt-6 pt-4 border-t border-yellow-500/10 flex items-center justify-between text-xs text-yellow-400/80">
@@ -551,7 +647,7 @@
 <path d="m8 12 2.5 2.5L16 9"></path>
 </svg>
 <span>When you <a class="recharge-link" href="#account-activation">RECHARGE</a> with an INVAILD Heavenly Shares <a class="recharge-link" href="#account-activation">recharge</a> card/password, do not expect a response or notification,But there will be NO EFFECT/ NO RESULT; so be
-sure to get your Heavenly Shares Recharge card from the right source as indicated here in this page. </span>
+sure to get your Heavenly Shares Rechargeable Power from the right source as indicated here in this page. </span>
 
 <li class="flex items-start gap-3">
 <svg class="disclaimer-diamond mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
@@ -566,7 +662,7 @@ sure to get your Heavenly Shares Recharge card from the right source as indicate
 <path d="m8 12 2.5 2.5L16 9"></path>
 </svg>
 
-<span>When you  <a class="recharge-link" href="#account-activation">recharge</a> with a VALID Heavenly Shares recharge card don't expect any respones, just EXPECT the EFFECTS/RESULTS; A VAILD RECHARGE CONNECTS you into the Heaven's unlimited Economy
+<span>When you  <a class="recharge-link" href="#account-activation">recharge</a> with a VALID Heavenly Shares Rechargeable Power don't expect any respones, just EXPECT the EFFECTS/RESULTS; A VAILD RECHARGE CONNECTS you into the Heaven's unlimited Economy
 and the effects/results is instantaneously from the moment you recharge till the next SEVEN (7) days.</span>
 </li>
 <li class="flex items-start gap-3">
@@ -637,7 +733,7 @@ and the effects/results is instantaneously from the moment you recharge till the
                      And You'll be Automatically Connected to Enjoy the Full Heavenly Shares services as already indicated.
                      Thus -Enjoying The Fulfilled Life You Deserve!
                      Stay Connected!    
-                     You can Read the instructions on the HEAVENLY SHARES Recharge card for More information
+                     You can Read the instructions on the HEAVENLY SHARES Rechargeable Power for More information
 
                     </p>
                 </div>
@@ -710,11 +806,22 @@ and the effects/results is instantaneously from the moment you recharge till the
     </div>
 
     <!-- Footer -->
-    <footer class="w-full max-w-4xl mx-auto text-left text-xs text-gray-500 pt-8 pb-4 z-10">
-        <p>&copy; Heavenly Shares Divine Network. All celestial rights reserved.</p>
+    <footer class="site-footnote w-full z-10">
+        <div class="site-footnote-inner">
+            <p>&copy; Heavenly Shares Divine Network. All celestial rights reserved.</p>
+            <p>
+                <strong>Disclaimer:</strong> Heavenly Shares is a faith-based spiritual reflection and devotional ministry by Adina Chisom Joseph. It is <em>not</em> a financial institution, stock brokerage, investment platform, or commercial scheme.
+            </p>
+            <p>
+                Website Developed by
+                <a href="https://ukwekepher.github.io/Jajamane-CharlieTech/" target="_blank" rel="noopener noreferrer">
+                    <strong>Jajamane &amp; Charlie Tech</strong>
+                </a>
+            </p>
+        </div>
     </footer>
 
-    <!-- Recharge card trigger -->
+    <!-- Rechargeable Power trigger -->
     <button
         type="button"
         id="hsMiniButton"
@@ -722,18 +829,18 @@ and the effects/results is instantaneously from the moment you recharge till the
         aria-expanded="false"
         aria-controls="hsRechargeCard"
     >
-     GET HEAVENLY SHARES RECHARGE CARD
+     GET HEAVENLY SHARES Rechargeable Power
     </button>
 
-    <!-- Heavenly Shares Recharge Card -->
-    <div class="hs-recharge-card" id="hsRechargeCard" role="region" aria-label="Heavenly Shares Recharge Card information" hidden>
-        <button class="hs-close-btn" id="hsCloseCard" type="button" aria-label="Close recharge card">&times;</button>
+    <!-- Heavenly Shares Rechargeable Power -->
+    <div class="hs-recharge-card" id="hsRechargeCard" role="region" aria-label="Heavenly Shares Rechargeable Power information" hidden>
+        <button class="hs-close-btn" id="hsCloseCard" type="button" aria-label="Close Rechargeable Power">&times;</button>
         <div class="hs-card-icon" aria-hidden="true">GET</div>
         <p class="hs-card-label">HEAVENLY SHARES</p>
-        <h2>Recharge Card</h2>
+        <h2>Rechargeable Power</h2>
         <p class="hs-card-message">
-            To obtain this Heavenly Shares Recharge Card, contact an authorized
-            Heavenly Shares Representative for information about the recharge card,
+            To obtain this Heavenly Shares Rechargeable Power, contact an authorized
+            Heavenly Shares Representative for information about the Rechargeable Power,
             current price, and further enquiries.
         </p>
         <div class="hs-card-divider"></div>
